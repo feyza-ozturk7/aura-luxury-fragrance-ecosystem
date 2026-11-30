@@ -3,6 +3,8 @@
 > **Marmara University – Electrical & Electronics Engineering**
 > *Developer:* **Feyza Öztürk**
 
+[![Simulate on Wokwi](https://img.shields.io/badge/Simulate_on-Wokwi-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://wokwi.com/projects/482155879410634753)
+
 AURA is a beauty-tech project that combines fragrance with ambient lighting, inspired by the minimalist interiors of modern electric cars. A hand gesture changes the fragrance profile; the console sets the matching light color and fragrance intensity.
 
 **Current status:** Phase 1 firmware compiles for Arduino Uno (`ATmega328P`) and runs interactively in Wokwi simulation. It has **not yet been tested on physical hardware**.
@@ -70,12 +72,10 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 2. **Common-cathode RGB LED (`D6`, `D5`, `D3`):** matches the active-HIGH PWM polarity of the physical circuit (on real hardware, `HIGH` turns the low-side N-MOSFET on, sinking current through the 12 V common-anode strip; in Wokwi, `HIGH` drives the common-cathode RGB LED anode directly).
 3. **Cyan indicator LED (`D9`):** lights up whenever the mist module is energized during its 10 s duty cycle.
 
-### Option A – Run in Browser ([wokwi.com](https://wokwi.com))
-1. Open a new **Arduino Uno** project on [Wokwi](https://wokwi.com/projects/new/arduino-uno).
-2. Replace `sketch.ino` with the contents of [`main.cpp`](main.cpp).
-3. Replace the `diagram.json` tab with [`diagram.json`](diagram.json).
-4. In the **Library Manager** tab, add **`SparkFun APDS9960 RGB and Gesture Sensor`** (also listed in [`libraries.txt`](libraries.txt)).
-5. Start the simulation, watch the Serial Monitor (`9600` baud), and click the directional buttons (or use `←` `→` `↑` `↓` arrow keys) to switch profiles and toggle mist output.
+### Option A – Run in Browser ([Live Wokwi Project](https://wokwi.com/projects/482155879410634753))
+1. Open the **[live AURA simulation on Wokwi](https://wokwi.com/projects/482155879410634753)** and press the green **Start (▶)** button.
+2. Watch the Serial Monitor (`9600` baud) and click the directional buttons (or focus the circuit and press `←` `→` `↑` `↓` arrow keys) to switch fragrance profiles and toggle mist output.
+3. *(To recreate manually from scratch: open a [new Arduino Uno project](https://wokwi.com/projects/new/arduino-uno), paste [`main.cpp`](main.cpp) into `sketch.ino` and [`diagram.json`](diagram.json) into `diagram.json`, and add **`SparkFun APDS9960 RGB and Gesture Sensor`** in Library Manager.)*
 
 ### Option B – Run Locally in VS Code
 1. Install the **PlatformIO IDE** and **Wokwi Simulator** extensions in VS Code.
@@ -103,7 +103,7 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 - [x] Gesture handling code (APDS-9960, polling mode)
 - [x] Non-blocking mist duty-cycle control
 - [x] Circuit schematic (`docs/schematic.svg`)
-- [x] Interactive Wokwi simulation (`diagram.json` + pushbutton fallback)
+- [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)
 
 **Phase 2 – Wearable**
