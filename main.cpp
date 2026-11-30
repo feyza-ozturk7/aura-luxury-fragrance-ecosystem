@@ -1,87 +1,129 @@
 /**
  * @file main.cpp
- * @project AURA - Luxury Smart Fragrance & Ambient Ecosystem
- * @author Feyza Öztürk - Marmara University Electrical & Electronics Engineering
- * 
- * @brief Tesla-inspired touchless gesture-controlled smart console,
- * PWM-driven micro-diffuser, and dynamic ambient lighting control system.
+ * @project AURA - Smart Fragrance & Ambient Lighting Console
+ * @author Feyza Öztürk - Marmara University, Electrical & Electronics Engineering
+ *
+ * @brief Phase 1 firmware for the AURA base console (Arduino Uno).
+ *        - Reads left/right/up/down hand gestures from an APDS-9960 sensor (I2C)
+ *        - Sets ambient RGB lighting through MOSFET-driven PWM channels
+ *        - Switches a ready-made ultrasonic mist module on/off through a MOSFET,
+ *          using a slow, non-blocking duty cycle to control fragrance intensity
+ *
+ * Status: compiles for Arduino Uno; not yet tested on physical hardware.
+ * Library: "SparkFun APDS9960 RGB and Gesture Sensor" (Arduino Library Manager)
  */
 
-// --- Hardware Pin Definitions ---
-const int PIN_DIFFUSER_PWM = 9;   // Piezoelectric Micro-Diffuser Driver (PWM Pin)
-const int PIN_RGB_RED      = 6;   // Ambient Glass Light Red Channel (PWM)
-const int PIN_RGB_GREEN    = 5;   // Ambient Glass Light Green Channel (PWM)
-const int PIN_RGB_BLUE     = 3;   // Ambient Glass Light Blue Channel (PWM)
+#include <Arduino.h>
+#include <Wire.h>
+#include <SparkFun_APDS9960.h>
 
-// --- Luxury Fragrance & Ambience Profiles ---
-enum class ScentProfile {
-    SOLSTICE_GOLD,  // Day / Energize: Bergamot, White Tea, Mandarin
-    VELVET_AMBER,   // Evening / Luxury: Madagascar Vanilla, Amber, Sandalwood
-    MIDNIGHT_SILK   // Night / Relaxation: French Lavender, Cashmere Woods, Iris
+// --- Pin definitions ---------------------------------------------------------
+const uint8_t PIN_MIST_MOSFET = 9;  // Gate of MOSFET that powers the mist module
+const uint8_t PIN_LED_RED     = 6;  // PWM -> MOSFET -> LED strip red channel
+const uint8_t PIN_LED_GREEN   = 5;  // PWM -> MOSFET -> LED strip green channel
+const uint8_t PIN_LED_BLUE    = 3;  // PWM -> MOSFET -> LED strip blue channel
+
+// --- Mist timing ---------------------------------------------------------------
+// The mist module runs at its own ~110 kHz resonance internally.
+// We only switch it on/off slowly: e.g. 65% duty = 6.5 s on, 3.5 s off.
+const unsigned long MIST_CYCLE_MS = 10000;
+
+// --- Fragrance profiles --------------------------------------------------------
+struct ScentProfile {
+    const char* name;
+    uint8_t red;
+    uint8_t green;
+    uint8_t blue;
+    uint8_t mistDutyPercent;  // 0-100
 };
 
-// Current active system profile
-ScentProfile currentProfile = ScentProfile::SOLSTICE_GOLD;
+const ScentProfile PROFILES[] = {
+    {"Solstice Gold", 255, 195,  80, 65},  // Day: bergamot, white tea, mandarin
+    {"Velvet Amber",  255, 110, 140, 80},  // Evening: vanilla, amber, sandalwood
+    {"Midnight Silk", 150,  90, 240, 45},  // Night: lavender, cashmere, iris
+};
+const uint8_t PROFILE_COUNT = sizeof(PROFILES) / sizeof(PROFILES[0]);
 
-// --- Ambient Light Color Modulation (PWM 0-255) ---
-void setAmbientLight(int red, int green, int blue) {
-    analogWrite(PIN_RGB_RED, red);
-    analogWrite(PIN_RGB_GREEN, green);
-    analogWrite(PIN_RGB_BLUE, blue);
+// --- State ---------------------------------------------------------------------
+SparkFun_APDS9960 gestureSensor;
+bool gestureSensorReady = false;
+uint8_t currentProfile = 0;
+bool mistEnabled = true;
+unsigned long mistCycleStart = 0;
+
+// --- Outputs -------------------------------------------------------------------
+void applyLighting(const ScentProfile& profile) {
+    analogWrite(PIN_LED_RED, profile.red);
+    analogWrite(PIN_LED_GREEN, profile.green);
+    analogWrite(PIN_LED_BLUE, profile.blue);
 }
 
-// --- Micro-Diffuser Power Modulation (Aerosol Mist Density via PWM) ---
-void setDiffuserPower(int powerPercent) {
-    // Maps 0-100% duty cycle to 8-bit PWM value (0-255)
-    int pwmValue = (powerPercent * 255) / 100;
-    analogWrite(PIN_DIFFUSER_PWM, pwmValue);
+void selectProfile(uint8_t index) {
+    currentProfile = index;
+    applyLighting(PROFILES[currentProfile]);
+    mistCycleStart = millis();  // restart the mist cycle for the new profile
+
+    Serial.print(F("Profile: "));
+    Serial.println(PROFILES[currentProfile].name);
 }
 
-// --- State Machine Transition Engine ---
-void applyProfile(ScentProfile profile) {
-    currentProfile = profile;
+// Non-blocking: called every loop, decides whether the mist should be on now.
+void updateMist() {
+    if (!mistEnabled) {
+        digitalWrite(PIN_MIST_MOSFET, LOW);
+        return;
+    }
+    unsigned long elapsed = (millis() - mistCycleStart) % MIST_CYCLE_MS;
+    unsigned long onTime  = MIST_CYCLE_MS * PROFILES[currentProfile].mistDutyPercent / 100;
+    digitalWrite(PIN_MIST_MOSFET, elapsed < onTime ? HIGH : LOW);
+}
 
-    switch (currentProfile) {
-        case ScentProfile::SOLSTICE_GOLD:
-            // Warm Champagne Gold Glow & 65% Diffusion Power
-            setAmbientLight(255, 195, 80);
-            setDiffuserPower(65);
+// --- Input ---------------------------------------------------------------------
+void handleGesture() {
+    if (!gestureSensorReady || !gestureSensor.isGestureAvailable()) {
+        return;
+    }
+    switch (gestureSensor.readGesture()) {
+        case DIR_RIGHT:  // next profile
+            selectProfile((currentProfile + 1) % PROFILE_COUNT);
             break;
-
-        case ScentProfile::VELVET_AMBER:
-            // Warm Rose Amber Glow & 80% Diffusion Power
-            setAmbientLight(255, 110, 140);
-            setDiffuserPower(80);
+        case DIR_LEFT:   // previous profile
+            selectProfile((currentProfile + PROFILE_COUNT - 1) % PROFILE_COUNT);
             break;
-
-        case ScentProfile::MIDNIGHT_SILK:
-            // Deep Amethyst Violet Glow & 45% Diffusion Power
-            setAmbientLight(150, 90, 240);
-            setDiffuserPower(45);
+        case DIR_UP:     // fragrance on
+            mistEnabled = true;
+            mistCycleStart = millis();
+            Serial.println(F("Mist: ON"));
+            break;
+        case DIR_DOWN:   // fragrance off (lighting stays on)
+            mistEnabled = false;
+            Serial.println(F("Mist: OFF"));
+            break;
+        default:
             break;
     }
 }
 
+// --- Arduino entry points ------------------------------------------------------
 void setup() {
-    // Initialize GPIO pin modes
-    pinMode(PIN_DIFFUSER_PWM, OUTPUT);
-    pinMode(PIN_RGB_RED, OUTPUT);
-    pinMode(PIN_RGB_GREEN, OUTPUT);
-    pinMode(PIN_RGB_BLUE, OUTPUT);
+    Serial.begin(9600);
 
-    // Initial boot state: Solstice Gold
-    applyProfile(ScentProfile::SOLSTICE_GOLD);
+    pinMode(PIN_MIST_MOSFET, OUTPUT);
+    pinMode(PIN_LED_RED, OUTPUT);
+    pinMode(PIN_LED_GREEN, OUTPUT);
+    pinMode(PIN_LED_BLUE, OUTPUT);
+    digitalWrite(PIN_MIST_MOSFET, LOW);
+
+    // Polling mode (no interrupt pin) keeps the wiring simple.
+    gestureSensorReady = gestureSensor.init() && gestureSensor.enableGestureSensor(false);
+    if (!gestureSensorReady) {
+        Serial.println(F("APDS-9960 not found - running fixed profile."));
+    }
+
+    selectProfile(0);
 }
 
 void loop() {
-    // In hardware deployment, APDS-9960 gesture events are handled here via I2C.
-    // Demonstration loop: transitions between ambient profiles
-    applyProfile(ScentProfile::SOLSTICE_GOLD);
-    delay(4000);
-
-    applyProfile(ScentProfile::VELVET_AMBER);
-    delay(4000);
-
-    applyProfile(ScentProfile::MIDNIGHT_SILK);
-    delay(4000);
+    handleGesture();
+    updateMist();
 }
