@@ -1,61 +1,61 @@
 /**
  * @file main.cpp
  * @project AURA - Luxury Smart Fragrance & Ambient Ecosystem
- * @author Feyza Öztürk - Marmara Üniversitesi Elektrik-Elektronik Mühendisliği
+ * @author Feyza Öztürk - Marmara University Electrical & Electronics Engineering
  * 
- * @brief Tesla minimalistliğinden ilham alan temassız jest algılayıcı,
- * PWM kontrollü mikro-difüzör ve dinamik ambiyans aydınlatması yönetim sistemi.
+ * @brief Tesla-inspired touchless gesture-controlled smart console,
+ * PWM-driven micro-diffuser, and dynamic ambient lighting control system.
  */
 
-// --- Donanım Pin Tanımlamaları ---
-const int PIN_DIFFUSER_PWM = 9;   // Mikro-Difüzör Piezo Sürücü (PWM Pini)
-const int PIN_RGB_RED      = 6;   // Ambiyans Aydınlatması Kırmızı Kanal (PWM)
-const int PIN_RGB_GREEN    = 5;   // Ambiyans Aydınlatması Yeşil Kanal (PWM)
-const int PIN_RGB_BLUE     = 3;   // Ambiyans Aydınlatması Mavi Kanal (PWM)
+// --- Hardware Pin Definitions ---
+const int PIN_DIFFUSER_PWM = 9;   // Piezoelectric Micro-Diffuser Driver (PWM Pin)
+const int PIN_RGB_RED      = 6;   // Ambient Glass Light Red Channel (PWM)
+const int PIN_RGB_GREEN    = 5;   // Ambient Glass Light Green Channel (PWM)
+const int PIN_RGB_BLUE     = 3;   // Ambient Glass Light Blue Channel (PWM)
 
-// --- Lüks Koku ve Ambiyans Profilleri ---
+// --- Luxury Fragrance & Ambience Profiles ---
 enum class ScentProfile {
-    SOLSTICE_GOLD,  // Gündüz / Enerji: Bergamot, Beyaz Çay, Mandalina
-    VELVET_AMBER,   // Akşam / Lüks: Madagaskar Vanilyası, Amber, Sandal Ağacı
-    MIDNIGHT_SILK   // Gece / Rahatlama: Fransız Lavantası, Kaşmir, İris
+    SOLSTICE_GOLD,  // Day / Energize: Bergamot, White Tea, Mandarin
+    VELVET_AMBER,   // Evening / Luxury: Madagascar Vanilla, Amber, Sandalwood
+    MIDNIGHT_SILK   // Night / Relaxation: French Lavender, Cashmere Woods, Iris
 };
 
-// Aktif profil durumu
+// Current active system profile
 ScentProfile currentProfile = ScentProfile::SOLSTICE_GOLD;
 
-// --- Ambiyans Işığı Renk Fonksiyonu (PWM 0-255) ---
+// --- Ambient Light Color Modulation (PWM 0-255) ---
 void setAmbientLight(int red, int green, int blue) {
     analogWrite(PIN_RGB_RED, red);
     analogWrite(PIN_RGB_GREEN, green);
     analogWrite(PIN_RGB_BLUE, blue);
 }
 
-// --- Mikro-Difüzör Güç Fonksiyonu (PWM ile Buhar Yoğunluğu) ---
+// --- Micro-Diffuser Power Modulation (Aerosol Mist Density via PWM) ---
 void setDiffuserPower(int powerPercent) {
-    // 0-100 arası yüzdeyi 0-255 arası PWM sinyaline dönüştürür (Mapping)
+    // Maps 0-100% duty cycle to 8-bit PWM value (0-255)
     int pwmValue = (powerPercent * 255) / 100;
     analogWrite(PIN_DIFFUSER_PWM, pwmValue);
 }
 
-// --- Profil Değiştirme Motoru ---
+// --- State Machine Transition Engine ---
 void applyProfile(ScentProfile profile) {
     currentProfile = profile;
 
     switch (currentProfile) {
         case ScentProfile::SOLSTICE_GOLD:
-            // Sıcak Şampanya Işığı & %65 Difüzyon
+            // Warm Champagne Gold Glow & 65% Diffusion Power
             setAmbientLight(255, 195, 80);
             setDiffuserPower(65);
             break;
 
         case ScentProfile::VELVET_AMBER:
-            // Sıcak Gül Kurusu & %80 Difüzyon
+            // Warm Rose Amber Glow & 80% Diffusion Power
             setAmbientLight(255, 110, 140);
             setDiffuserPower(80);
             break;
 
         case ScentProfile::MIDNIGHT_SILK:
-            // Loş Ametist Moru & %45 Difüzyon
+            // Deep Amethyst Violet Glow & 45% Diffusion Power
             setAmbientLight(150, 90, 240);
             setDiffuserPower(45);
             break;
@@ -63,19 +63,19 @@ void applyProfile(ScentProfile profile) {
 }
 
 void setup() {
-    // Pin çıkış modlarının atanması
+    // Initialize GPIO pin modes
     pinMode(PIN_DIFFUSER_PWM, OUTPUT);
     pinMode(PIN_RGB_RED, OUTPUT);
     pinMode(PIN_RGB_GREEN, OUTPUT);
     pinMode(PIN_RGB_BLUE, OUTPUT);
 
-    // Başlangıç profili: Solstice Gold
+    // Initial boot state: Solstice Gold
     applyProfile(ScentProfile::SOLSTICE_GOLD);
 }
 
 void loop() {
-    // Gerçek donanımda el hareketi (I2C APDS-9960) jestini burada dinler.
-    // Simülasyon döngüsü: Profiller arası geçiş testi
+    // In hardware deployment, APDS-9960 gesture events are handled here via I2C.
+    // Demonstration loop: transitions between ambient profiles
     applyProfile(ScentProfile::SOLSTICE_GOLD);
     delay(4000);
 
