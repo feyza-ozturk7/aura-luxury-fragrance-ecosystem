@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-label="AURA Phase 1 Circuit Schematic">
+  <title>AURA — Phase 1 Base Console Circuit Schematic</title>
+  <desc>Circuit schematic showing Arduino Uno connected to an APDS-9960 3.3V gesture sensor via a BSS138 bidirectional I2C level shifter, and driving a 5V ultrasonic mist module and 12V common-anode RGB LED strip via four IRLZ44N logic-level N-channel MOSFETs with 220 ohm gate resistors and 10k ohm pull-down resistors.</desc>
+    <rect x="2" y="2" width="1276" height="896" rx="8" fill="#FAFBFD" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="16" y="16" width="1248" height="868" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="160" y1="16" x2="160" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="160" y1="878" x2="160" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="320" y1="16" x2="320" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="320" y1="878" x2="320" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="480" y1="16" x2="480" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="480" y1="878" x2="480" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="640" y1="16" x2="640" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="640" y1="878" x2="640" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="800" y1="16" x2="800" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="800" y1="878" x2="800" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="960" y1="16" x2="960" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="960" y1="878" x2="960" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="1120" y1="16" x2="1120" y2="22" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <line x1="1120" y1="878" x2="1120" y2="884" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+  <text x="36" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="800" font-style="normal" fill="#0F172A" text-anchor="start">AURA — Phase 1 Base Console Circuit Schematic</text>
+  <text x="36" y="67" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" font-style="normal" fill="#475569" text-anchor="start">Touchless APDS-9960 Gesture Interface (I2C) · Low-Side Logic-Level N-MOSFET Drivers · Mist &amp; 12 V RGB Strip</text>
+  <line x1="16" y1="80" x2="1264" y2="80" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="40" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#475569" text-anchor="start">1. GESTURE SENSOR &amp; 3.3 V / 5 V I2C LEVEL SHIFTING</text>
+  <rect x="88" y="150" width="148" height="200" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="88" y="150" width="148" height="30" rx="6" fill="#EEF2FF" stroke="#0F172A" stroke-width="2"/>
+  <text x="162.0" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#1E1B4B" text-anchor="middle">U3 · APDS-9960</text>
+  <text x="162.0" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">Gesture / RGB Sensor</text>
+  <text x="162.0" y="210" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="500" font-style="normal" fill="#64748B" text-anchor="middle">I2C Addr: 0x39 (3.3 V)</text>
+  <line x1="98" y1="220" x2="226" y2="220" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+  <text x="96" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="start">VCC</text>
+  <line x1="58" y1="240" x2="88" y2="240" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="58" y1="240" x2="58" y2="226" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="48" y1="226" x2="68" y2="226" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="58" y="220" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="middle">+3.3V</text>
+  <circle cx="58" cy="240" r="3.8" fill="#B91C1C"/>
+  <line x1="58" y1="240" x2="58" y2="266.0" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="49" y1="266.0" x2="67" y2="266.0" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="49" y1="274.0" x2="67" y2="274.0" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="58" y1="274.0" x2="58" y2="300" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <text x="45" y="269.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="end">C1</text>
+  <text x="45" y="281.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="end">100 nF</text>
+  <line x1="58" y1="300" x2="58" y2="310" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="47" y1="310" x2="69" y2="310" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="51" y1="315" x2="65" y2="315" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="55" y1="320" x2="61" y2="320" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="228" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="end">VCC</text>
+  <text x="228" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0369A1" text-anchor="end">SDA</text>
+  <text x="228" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F766E" text-anchor="end">SCL</text>
+  <text x="228" y="332" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#64748B" text-anchor="end">INT</text>
+  <text x="162.0" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#1E293B" text-anchor="middle">GND</text>
+  <line x1="162.0" y1="350" x2="162.0" y2="360" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="151.0" y1="360" x2="173.0" y2="360" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="155.0" y1="365" x2="169.0" y2="365" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="159.0" y1="370" x2="165.0" y2="370" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="236" y1="328" x2="254" y2="328" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="250" y1="324" x2="258" y2="332" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="250" y1="332" x2="258" y2="324" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="262" y="331" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" font-style="normal" fill="#64748B" text-anchor="start">NC</text>
+  <rect x="290" y="150" width="140" height="200" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="290" y="150" width="140" height="30" rx="6" fill="#F1F5F9" stroke="#0F172A" stroke-width="2"/>
+  <text x="360.0" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">U2 · Level Shifter</text>
+  <text x="360.0" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">BSS138 4-Ch Bi-Dir</text>
+  <text x="360.0" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="500" font-style="normal" fill="#64748B" text-anchor="middle">3.3 V / 5 V I2C</text>
+  <line x1="300" y1="220" x2="420" y2="220" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+  <text x="298" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="start">LV</text>
+  <text x="298" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0369A1" text-anchor="start">LV1</text>
+  <text x="298" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F766E" text-anchor="start">LV2</text>
+  <text x="422" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="end">HV</text>
+  <text x="422" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0369A1" text-anchor="end">HV1</text>
+  <text x="422" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F766E" text-anchor="end">HV2</text>
+  <text x="360.0" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#1E293B" text-anchor="middle">GND</text>
+  <line x1="360.0" y1="350" x2="360.0" y2="360" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="349.0" y1="360" x2="371.0" y2="360" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="353.0" y1="365" x2="367.0" y2="365" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="357.0" y1="370" x2="363.0" y2="370" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="236" y1="240" x2="290" y2="240" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="263" cy="240" r="3.8" fill="#B91C1C"/>
+  <line x1="263" y1="240" x2="263" y2="226" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="253" y1="226" x2="273" y2="226" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="263" y="220" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="middle">+3.3V</text>
+  <line x1="236" y1="270" x2="290" y2="270" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+  <line x1="236" y1="300" x2="290" y2="300" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+  <text x="496" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#475569" text-anchor="start">2. CONTROLLER (MCU)</text>
+  <rect x="496" y="150" width="196" height="610" rx="7" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="496" y="150" width="196" height="38" rx="7" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2"/>
+  <text x="594.0" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" font-style="normal" fill="#1E3A8A" text-anchor="middle">U1 · Arduino Uno R3</text>
+  <text x="594.0" y="206" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">ATmega328P @ 16 MHz</text>
+  <line x1="508" y1="218" x2="680" y2="218" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+  <text x="506" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="start">3.3V</text>
+  <polyline points="496,195 463,195 463,178" stroke="#B91C1C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="463" y1="178" x2="463" y2="168" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="453" y1="168" x2="473" y2="168" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="463" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#B91C1C" text-anchor="middle">+3.3V</text>
+  <text x="506" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="start">5V</text>
+  <line x1="430" y1="240" x2="496" y2="240" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="463" cy="240" r="3.8" fill="#DC2626"/>
+  <line x1="463" y1="240" x2="463" y2="227" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="453" y1="227" x2="473" y2="227" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="463" y="221" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="middle">+5V</text>
+  <text x="506" y="274" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#0369A1" text-anchor="start">A4 (SDA)</text>
+  <line x1="430" y1="270" x2="496" y2="270" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+  <text x="506" y="304" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#0F766E" text-anchor="start">A5 (SCL)</text>
+  <line x1="430" y1="300" x2="496" y2="300" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+  <rect x="508" y="420" width="172" height="116" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="516" y="437" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#475569" text-anchor="start">Sim / Test Inputs</text>
+  <text x="516" y="450" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="500" font-style="normal" fill="#64748B" text-anchor="start">(INPUT_PULLUP, optional)</text>
+  <text x="516" y="469" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.0" font-weight="600" font-style="normal" fill="#334155" text-anchor="start">D2 : Left  (Prev)</text>
+  <text x="516" y="486" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.0" font-weight="600" font-style="normal" fill="#334155" text-anchor="start">D4 : Right (Next)</text>
+  <text x="516" y="503" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.0" font-weight="600" font-style="normal" fill="#334155" text-anchor="start">D7 : Up    (Mist ON)</text>
+  <text x="516" y="520" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.0" font-weight="600" font-style="normal" fill="#334155" text-anchor="start">D8 : Down  (Mist OFF)</text>
+  <text x="594.0" y="750" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#1E293B" text-anchor="middle">GND</text>
+  <line x1="594.0" y1="760" x2="594.0" y2="770" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="583.0" y1="770" x2="605.0" y2="770" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="587.0" y1="775" x2="601.0" y2="775" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="591.0" y1="780" x2="597.0" y2="780" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="40" y="405" width="426" height="385" rx="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="56" y="429" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#475569" text-anchor="start">3. POWER RAILS &amp; COMMON GROUND ARCHITECTURE</text>
+  <rect x="58" y="487" width="168" height="66" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="142.0" y="512" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#991B1B" text-anchor="middle">12 V DC Adapter</text>
+  <text x="142.0" y="531" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" font-style="normal" fill="#7F1D1D" text-anchor="middle">&gt;= 2 A (LED Strip)</text>
+  <line x1="142.0" y1="487" x2="142.0" y2="472" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="132.0" y1="472" x2="152.0" y2="472" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="142.0" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="middle">+12V (Ext)</text>
+  <rect x="268" y="487" width="178" height="66" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="357.0" y="512" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#9A3412" text-anchor="middle">5 V Buck / Supply</text>
+  <text x="357.0" y="531" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" font-style="normal" fill="#7C2D12" text-anchor="middle">&gt;= 1 A (Mist + Uno 5 V)</text>
+  <line x1="357.0" y1="487" x2="357.0" y2="472" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="347.0" y1="472" x2="367.0" y2="472" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="357.0" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#EA580C" text-anchor="middle">+5V (Ext)</text>
+  <line x1="226" y1="520" x2="264" y2="520" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3,3"/>
+  <polygon points="268,520 260,516 260,524" fill="#64748B"/>
+  <line x1="76" y1="620" x2="430" y2="620" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="253.0" y="654" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" font-style="normal" fill="#0F172A" text-anchor="middle">COMMON GROUND REFERENCE</text>
+  <line x1="123" y1="553" x2="123" y2="620" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="123" cy="620" r="3.8" fill="#1E293B"/>
+  <text x="131" y="610" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">12V (–)</text>
+  <line x1="333" y1="553" x2="333" y2="620" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="333" cy="620" r="3.8" fill="#1E293B"/>
+  <text x="341" y="610" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">5V (–)</text>
+  <line x1="410" y1="586" x2="410" y2="620" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="410" cy="620" r="3.8" fill="#1E293B"/>
+  <text x="410" y="580" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">Uno GND</text>
+  <line x1="246" y1="620" x2="246" y2="630" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="235" y1="630" x2="257" y2="630" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="239" y1="635" x2="253" y2="635" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="243" y1="640" x2="249" y2="640" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="58" y="691" width="390" height="80" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="70" y="712" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">EEE Design Notes — Grounding &amp; Gate Protection:</text>
+  <text x="70" y="731" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" font-style="normal" fill="#334155" text-anchor="start">• Tie 12 V (–), 5 V (–), and Uno GND together so V_GS has a common return.</text>
+  <text x="70" y="749" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" font-style="normal" fill="#334155" text-anchor="start">• 220 Ω gate resistors damp ringing and cap GPIO peak current (&lt; 23 mA).</text>
+  <text x="70" y="765" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" font-style="normal" fill="#334155" text-anchor="start">• 10 kΩ pull-downs hold MOSFET gates at 0 V while MCU pins float at reset.</text>
+  <text x="722" y="106" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#475569" text-anchor="start">4. LOW-SIDE LOGIC-LEVEL N-MOSFET POWER STAGES &amp; LOADS</text>
+  <text x="682" y="239" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#0891B2" text-anchor="end">D9</text>
+  <line x1="692" y1="235" x2="743.0" y2="235" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+  <line x1="779.0" y1="235" x2="830" y2="235" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="743.0,235 746.0,229.5 752.0,240.5 758.0,229.5 764.0,240.5 770.0,229.5 776.0,240.5 779.0,235" stroke="#0891B2" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="761.0" y="225" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">R1 · 220 Ω</text>
+  <text x="708" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#64748B" text-anchor="start">10 s Duty</text>
+  <circle cx="830" cy="235" r="3.8" fill="#0891B2"/>
+  <line x1="830" y1="235" x2="830" y2="246.0" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="830" y1="280.0" x2="830" y2="291" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="830,246.0 835.5,248.83333333333334 824.5,254.5 835.5,260.1666666666667 824.5,265.8333333333333 835.5,271.5 824.5,277.1666666666667 830,280.0" stroke="#1E293B" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="262.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">R2</text>
+  <text x="840" y="274.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">10 kΩ</text>
+  <line x1="830" y1="291" x2="830" y2="301" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="819" y1="301" x2="841" y2="301" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="823" y1="306" x2="837" y2="306" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="827" y1="311" x2="833" y2="311" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="922" cy="227" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <line x1="894" y1="235" x2="912" y2="235" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="912" y1="214" x2="912" y2="240" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="212" x2="918" y2="220" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="223" x2="918" y2="231" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="234" x2="918" y2="242" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="216" x2="932" y2="216" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="216" x2="932" y2="199" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="918" y1="227" x2="932" y2="227" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="919,227 926.5,223.5 926.5,230.5" fill="#1E293B"/>
+  <line x1="918" y1="238" x2="932" y2="238" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="227" x2="932" y2="255" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="932" cy="238" r="3.8" fill="#1E293B"/>
+  <text x="952" y="225" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">Q1</text>
+  <text x="952" y="239" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">IRLZ44N</text>
+  <text x="897" y="229" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#64748B" text-anchor="end">G</text>
+  <text x="938" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#64748B" text-anchor="start">D</text>
+  <text x="938" y="252" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#64748B" text-anchor="start">S</text>
+  <line x1="830" y1="235" x2="894" y2="235" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="255" x2="932" y2="265" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="921" y1="265" x2="943" y2="265" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="925" y1="270" x2="939" y2="270" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="929" y1="275" x2="935" y2="275" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="932,199 932,185 1048,185" stroke="#0891B2" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="682" y="404" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="end">D6 (PWM)</text>
+  <line x1="692" y1="400" x2="743.0" y2="400" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="779.0" y1="400" x2="830" y2="400" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="743.0,400 746.0,394.5 752.0,405.5 758.0,394.5 764.0,405.5 770.0,394.5 776.0,405.5 779.0,400" stroke="#DC2626" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="761.0" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">R3 · 220 Ω</text>
+  <text x="708" y="415" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#64748B" text-anchor="start">Red PWM</text>
+  <circle cx="830" cy="400" r="3.8" fill="#DC2626"/>
+  <line x1="830" y1="400" x2="830" y2="411.0" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="830" y1="445.0" x2="830" y2="456" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="830,411.0 835.5,413.8333333333333 824.5,419.5 835.5,425.1666666666667 824.5,430.8333333333333 835.5,436.5 824.5,442.1666666666667 830,445.0" stroke="#1E293B" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="427.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">R4</text>
+  <text x="840" y="439.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">10 kΩ</text>
+  <line x1="830" y1="456" x2="830" y2="466" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="819" y1="466" x2="841" y2="466" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="823" y1="471" x2="837" y2="471" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="827" y1="476" x2="833" y2="476" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="922" cy="392" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <line x1="894" y1="400" x2="912" y2="400" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="912" y1="379" x2="912" y2="405" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="377" x2="918" y2="385" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="388" x2="918" y2="396" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="399" x2="918" y2="407" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="381" x2="932" y2="381" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="381" x2="932" y2="364" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="918" y1="392" x2="932" y2="392" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="919,392 926.5,388.5 926.5,395.5" fill="#1E293B"/>
+  <line x1="918" y1="403" x2="932" y2="403" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="392" x2="932" y2="420" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="932" cy="403" r="3.8" fill="#1E293B"/>
+  <text x="952" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">Q2</text>
+  <text x="952" y="404" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">IRLZ44N</text>
+  <line x1="830" y1="400" x2="894" y2="400" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="420" x2="932" y2="430" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="921" y1="430" x2="943" y2="430" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="925" y1="435" x2="939" y2="435" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="929" y1="440" x2="935" y2="440" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="932,364 932,350 1048,350" stroke="#DC2626" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="682" y="559" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#16A34A" text-anchor="end">D5 (PWM)</text>
+  <line x1="692" y1="555" x2="743.0" y2="555" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="779.0" y1="555" x2="830" y2="555" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="743.0,555 746.0,549.5 752.0,560.5 758.0,549.5 764.0,560.5 770.0,549.5 776.0,560.5 779.0,555" stroke="#16A34A" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="761.0" y="545" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">R5 · 220 Ω</text>
+  <text x="708" y="570" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#64748B" text-anchor="start">Green PWM</text>
+  <circle cx="830" cy="555" r="3.8" fill="#16A34A"/>
+  <line x1="830" y1="555" x2="830" y2="566.0" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="830" y1="600.0" x2="830" y2="611" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="830,566.0 835.5,568.8333333333334 824.5,574.5 835.5,580.1666666666666 824.5,585.8333333333334 835.5,591.5 824.5,597.1666666666666 830,600.0" stroke="#1E293B" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="582.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">R6</text>
+  <text x="840" y="594.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">10 kΩ</text>
+  <line x1="830" y1="611" x2="830" y2="621" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="819" y1="621" x2="841" y2="621" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="823" y1="626" x2="837" y2="626" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="827" y1="631" x2="833" y2="631" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="922" cy="547" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <line x1="894" y1="555" x2="912" y2="555" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="912" y1="534" x2="912" y2="560" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="532" x2="918" y2="540" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="543" x2="918" y2="551" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="554" x2="918" y2="562" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="536" x2="932" y2="536" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="536" x2="932" y2="519" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="918" y1="547" x2="932" y2="547" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="919,547 926.5,543.5 926.5,550.5" fill="#1E293B"/>
+  <line x1="918" y1="558" x2="932" y2="558" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="547" x2="932" y2="575" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="932" cy="558" r="3.8" fill="#1E293B"/>
+  <text x="952" y="545" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">Q3</text>
+  <text x="952" y="559" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">IRLZ44N</text>
+  <line x1="830" y1="555" x2="894" y2="555" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="575" x2="932" y2="585" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="921" y1="585" x2="943" y2="585" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="925" y1="590" x2="939" y2="590" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="929" y1="595" x2="935" y2="595" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="932,519 932,505 1048,505" stroke="#16A34A" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="682" y="714" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" font-style="normal" fill="#2563EB" text-anchor="end">D3 (PWM)</text>
+  <line x1="692" y1="710" x2="743.0" y2="710" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+  <line x1="779.0" y1="710" x2="830" y2="710" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="743.0,710 746.0,704.5 752.0,715.5 758.0,704.5 764.0,715.5 770.0,704.5 776.0,715.5 779.0,710" stroke="#2563EB" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="761.0" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">R7 · 220 Ω</text>
+  <text x="708" y="725" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#64748B" text-anchor="start">Blue PWM</text>
+  <circle cx="830" cy="710" r="3.8" fill="#2563EB"/>
+  <line x1="830" y1="710" x2="830" y2="721.0" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="830" y1="755.0" x2="830" y2="766" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="830,721.0 835.5,723.8333333333334 824.5,729.5 835.5,735.1666666666666 824.5,740.8333333333334 835.5,746.5 824.5,752.1666666666666 830,755.0" stroke="#1E293B" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="737.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">R8</text>
+  <text x="840" y="749.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">10 kΩ</text>
+  <line x1="830" y1="766" x2="830" y2="776" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="819" y1="776" x2="841" y2="776" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="823" y1="781" x2="837" y2="781" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="827" y1="786" x2="833" y2="786" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="922" cy="702" r="24" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <line x1="894" y1="710" x2="912" y2="710" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="912" y1="689" x2="912" y2="715" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="687" x2="918" y2="695" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="698" x2="918" y2="706" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="709" x2="918" y2="717" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="918" y1="691" x2="932" y2="691" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="691" x2="932" y2="674" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="918" y1="702" x2="932" y2="702" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="919,702 926.5,698.5 926.5,705.5" fill="#1E293B"/>
+  <line x1="918" y1="713" x2="932" y2="713" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="702" x2="932" y2="730" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="932" cy="713" r="3.8" fill="#1E293B"/>
+  <text x="952" y="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">Q4</text>
+  <text x="952" y="714" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">IRLZ44N</text>
+  <line x1="830" y1="710" x2="894" y2="710" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+  <line x1="932" y1="730" x2="932" y2="740" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="921" y1="740" x2="943" y2="740" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="925" y1="745" x2="939" y2="745" stroke="#1E293B" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="929" y1="750" x2="935" y2="750" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="932,674 932,660 1048,660" stroke="#2563EB" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1048" y="132" width="196" height="80" rx="6" fill="#ECFEFF" stroke="#0E7490" stroke-width="2"/>
+  <text x="1162.0" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#164E63" text-anchor="middle">MOD1 · Mist Driver</text>
+  <text x="1162.0" y="171" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#155E75" text-anchor="middle">Ultrasonic ~110 kHz</text>
+  <text x="1162.0" y="186" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="500" font-style="normal" fill="#475569" text-anchor="middle">Piezo Atomizer Module</text>
+  <text x="1058" y="189" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#0E7490" text-anchor="start">GND (–)</text>
+  <line x1="1146.0" y1="132" x2="1146.0" y2="118" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1136.0" y1="118" x2="1156.0" y2="118" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="1146.0" y="112" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#EA580C" text-anchor="middle">+5V (Ext) · VCC (+)</text>
+  <rect x="1048" y="295" width="196" height="415" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="1146.0" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="middle">LED1 · 12 V RGB Strip</text>
+  <text x="1146.0" y="332" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">(Common Anode +12 V)</text>
+  <line x1="1222" y1="295" x2="1222" y2="281" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1212" y1="281" x2="1232" y2="281" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="1222" y="275" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="middle">+12V (Ext)</text>
+  <line x1="1222" y1="295" x2="1222" y2="660" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="1058" y="343" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" font-style="normal" fill="#DC2626" text-anchor="start">R (–)</text>
+  <line x1="1048" y1="350" x2="1108" y2="350" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="1108,350 1121,343 1121,357" fill="#DC2626" fill-opacity="0.18" stroke="#DC2626" stroke-width="1.8"/>
+  <line x1="1108" y1="343" x2="1108" y2="357" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1116" y1="340" x2="1110" y2="334" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1109,333 1110,338 1114,335" fill="#DC2626"/>
+  <line x1="1110" y1="341" x2="1104" y2="335" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1103,334 1104,339 1108,336" fill="#DC2626"/>
+  <line x1="1121" y1="350" x2="1157.5" y2="350" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1185.5" y1="350" x2="1222" y2="350" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="1157.5,350 1159.8333333333333,344.5 1164.5,355.5 1169.1666666666667,344.5 1173.8333333333333,355.5 1178.5,344.5 1183.1666666666667,355.5 1185.5,350" stroke="#475569" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1171.5" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">Strip R</text>
+  <circle cx="1222" cy="350" r="3.8" fill="#DC2626"/>
+  <text x="1058" y="498" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" font-style="normal" fill="#16A34A" text-anchor="start">G (–)</text>
+  <line x1="1048" y1="505" x2="1108" y2="505" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="1108,505 1121,498 1121,512" fill="#16A34A" fill-opacity="0.18" stroke="#16A34A" stroke-width="1.8"/>
+  <line x1="1108" y1="498" x2="1108" y2="512" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1116" y1="495" x2="1110" y2="489" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1109,488 1110,493 1114,490" fill="#16A34A"/>
+  <line x1="1110" y1="496" x2="1104" y2="490" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1103,489 1104,494 1108,491" fill="#16A34A"/>
+  <line x1="1121" y1="505" x2="1157.5" y2="505" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1185.5" y1="505" x2="1222" y2="505" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="1157.5,505 1159.8333333333333,499.5 1164.5,510.5 1169.1666666666667,499.5 1173.8333333333333,510.5 1178.5,499.5 1183.1666666666667,510.5 1185.5,505" stroke="#475569" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1171.5" y="522" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">Strip R</text>
+  <circle cx="1222" cy="505" r="3.8" fill="#DC2626"/>
+  <text x="1058" y="653" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="700" font-style="normal" fill="#2563EB" text-anchor="start">B (–)</text>
+  <line x1="1048" y1="660" x2="1108" y2="660" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="1108,660 1121,653 1121,667" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="1.8"/>
+  <line x1="1108" y1="653" x2="1108" y2="667" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1116" y1="650" x2="1110" y2="644" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1109,643 1110,648 1114,645" fill="#2563EB"/>
+  <line x1="1110" y1="651" x2="1104" y2="645" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="1103,644 1104,649 1108,646" fill="#2563EB"/>
+  <line x1="1121" y1="660" x2="1157.5" y2="660" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1185.5" y1="660" x2="1222" y2="660" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="1157.5,660 1159.8333333333333,654.5 1164.5,665.5 1169.1666666666667,654.5 1173.8333333333333,665.5 1178.5,654.5 1183.1666666666667,665.5 1185.5,660" stroke="#475569" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1171.5" y="677" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="middle">Strip R</text>
+  <line x1="16" y1="824" x2="1264" y2="824" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="16" y="824" width="1248" height="60" rx="0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="465" y1="824" x2="465" y2="884" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="860" y1="824" x2="860" y2="884" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="1090" y1="824" x2="1090" y2="884" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="32" y="847" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" font-style="normal" fill="#0F172A" text-anchor="start">PROJECT: AURA — Smart Fragrance &amp; Ambient Lighting Console</text>
+  <text x="32" y="866" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" font-style="normal" fill="#475569" text-anchor="start">Phase 1 Hardware Schematic (Low-Side MOSFET Switching + I2C Sensor)</text>
+  <text x="481" y="847" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">INSTITUTION: Marmara University</text>
+  <text x="481" y="866" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" font-style="normal" fill="#475569" text-anchor="start">Dept. of Electrical &amp; Electronics Engineering</text>
+  <text x="876" y="847" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">AUTHOR: Feyza Öztürk</text>
+  <text x="876" y="866" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" font-style="normal" fill="#475569" text-anchor="start">MCU: Arduino Uno (ATmega328P)</text>
+  <text x="1106" y="847" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" font-style="normal" fill="#0F172A" text-anchor="start">REV: 1.0</text>
+  <text x="1106" y="866" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="600" font-style="normal" fill="#475569" text-anchor="start">SHEET: 1 / 1</text>
+</svg>

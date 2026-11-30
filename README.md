@@ -5,7 +5,7 @@
 
 AURA is a beauty-tech project that combines fragrance with ambient lighting, inspired by the minimalist interiors of modern electric cars. A hand gesture changes the fragrance profile; the console sets the matching light color and fragrance intensity.
 
-**Current status:** Phase 1 firmware compiles for Arduino Uno. It has **not yet been tested on physical hardware**.
+**Current status:** Phase 1 firmware compiles for Arduino Uno (`ATmega328P`) and runs interactively in Wokwi simulation. It has **not yet been tested on physical hardware**.
 
 ---
 
@@ -19,49 +19,80 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 
 ## 👋 Gesture Controls
 
-| Gesture | Action |
-| :--- | :--- |
-| Swipe right | Next profile |
-| Swipe left | Previous profile |
-| Swipe up | Fragrance on |
-| Swipe down | Fragrance off (light stays on) |
+| Gesture | Wokwi / Breadboard Fallback | Action |
+| :--- | :---: | :--- |
+| Swipe right | `D4` button (`→`) | Next profile |
+| Swipe left | `D2` button (`←`) | Previous profile |
+| Swipe up | `D7` button (`↑`) | Fragrance on |
+| Swipe down | `D8` button (`↓`) | Fragrance off (ambient light stays on) |
 
 ---
 
-## ⚡ Hardware
+## ⚡ Hardware & Circuit Schematic
 
 | Component | Arduino Uno Pin | Notes |
 | :--- | :---: | :--- |
-| APDS-9960 gesture sensor | A4 (SDA), A5 (SCL) | 3.3 V device – use a 3.3 V supply and an I2C level shifter |
-| Ultrasonic mist module (5 V) | D9 → MOSFET gate | Logic-level N-MOSFET (e.g. IRLZ44N) switches the module's ground |
-| RGB LED strip (12 V) – Red | D6 → MOSFET gate | One logic-level MOSFET per color channel |
-| RGB LED strip (12 V) – Green | D5 → MOSFET gate | |
-| RGB LED strip (12 V) – Blue | D3 → MOSFET gate | |
+| APDS-9960 gesture sensor | `A4` (SDA), `A5` (SCL) | 3.3 V device – powered from `3.3V` through a bidirectional I2C level shifter (`BSS138`) |
+| Ultrasonic mist module (5 V) | `D9` → `Q1` gate | Logic-level N-MOSFET (`IRLZ44N`) switches the module's ground on/off |
+| RGB LED strip (12 V) – Red | `D6` (PWM) → `Q2` gate | Logic-level N-MOSFET sinks the Red channel cathode |
+| RGB LED strip (12 V) – Green | `D5` (PWM) → `Q3` gate | Logic-level N-MOSFET sinks the Green channel cathode |
+| RGB LED strip (12 V) – Blue | `D3` (PWM) → `Q4` gate | Logic-level N-MOSFET sinks the Blue channel cathode |
+| Optional test pushbuttons | `D2`, `D4`, `D7`, `D8` | Active-LOW (`INPUT_PULLUP`); safe to leave unconnected when using APDS-9960 |
 
-An Arduino pin can only supply about 20 mA, so the mist module and LED strip are driven through MOSFETs instead of directly from the pins. Each MOSFET gate gets a 220 Ω series resistor and a 10 kΩ pull-down resistor.
+An Arduino GPIO pin can safely supply only ~20 mA at 5 V, so both the 5 V mist driver and the 12 V common-anode RGB strip are switched on the low side through logic-level N-channel MOSFETs (`IRLZ44N`).
+- **Gate resistors (`220 Ω`):** limit brief capacitive charging current into the MOSFET gate when switching.
+- **Pull-down resistors (`10 kΩ`):** keep every MOSFET gate at `0 V` during power-up/reset while MCU pins are high-impedance.
+- **Common ground:** the `12 V` adapter ground, `5 V` supply ground, and Arduino `GND` must be tied together so all MOSFETs share a valid gate-to-source reference ($V_{GS}$).
+
+![AURA Phase 1 Circuit Schematic](docs/schematic.svg)
 
 ---
 
 ## 🔬 Engineering Notes
 
 **Why the mist is switched on/off instead of "PWM-driven":**
-An ultrasonic atomizer must vibrate at its resonant frequency (~110 kHz), which the ready-made mist module generates itself. Arduino's `analogWrite()` runs at only ~490 Hz, so it cannot drive the piezo directly. Instead, the firmware switches the whole module on and off over a slow 10 s cycle. The fraction of time it is on is the duty cycle:
+An ultrasonic atomizer must vibrate at its resonant frequency (~110 kHz), which the ready-made mist module generates internally. Arduino's `analogWrite()` runs at only ~490 Hz, so it cannot drive the piezo disc directly. Instead, the firmware switches the whole module on and off over a slow 10 s window. The fraction of time it stays on is the duty cycle:
 
 $$D = \frac{T_{on}}{T_{cycle}}$$
 
-For example, Solstice Gold uses D = 0.65 → 6.5 s on, 3.5 s off. Average fragrance output is roughly proportional to D.
+For example, **Solstice Gold** uses $D = 0.65$ (6.5 s on, 3.5 s off). Average fragrance output is roughly proportional to $D$.
 
-**Non-blocking timing:** The firmware uses `millis()` instead of `delay()`, so the gesture sensor keeps being read while the mist cycle runs.
+**Non-blocking timing & debouncing:**
+Both the 10 s mist cycle and the 50 ms pushbutton debounce filter use `millis()` rather than `delay()`, so sensor polling and button inputs remain responsive while the mist cycle runs.
 
 ---
 
-## 🛠️ Build
+## 🧪 Wokwi Simulation
 
-1. Install the **"SparkFun APDS9960 RGB and Gesture Sensor"** library from the Arduino Library Manager.
-2. Open `main.cpp` with PlatformIO, or rename it to `aura.ino` for Arduino IDE.
-3. Select **Arduino Uno** and upload. Open Serial Monitor at 9600 baud to see profile changes.
+Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOSFETs, or an ultrasonic atomizer, so [`diagram.json`](diagram.json) models the console with electrically equivalent indicators:
 
-**Known limitation:** The SparkFun library's `readGesture()` waits until the hand leaves the sensor, so the mist timing pauses briefly during a gesture.
+1. **4 pushbuttons (`D2`, `D4`, `D7`, `D8` to `GND`):** simulate Left, Right, Up, and Down hand swipes (click the buttons or press keyboard arrow keys while the diagram has focus).
+2. **Common-cathode RGB LED (`D6`, `D5`, `D3`):** matches the active-HIGH PWM polarity of the physical circuit (on real hardware, `HIGH` turns the low-side N-MOSFET on, sinking current through the 12 V common-anode strip; in Wokwi, `HIGH` drives the common-cathode RGB LED anode directly).
+3. **Cyan indicator LED (`D9`):** lights up whenever the mist module is energized during its 10 s duty cycle.
+
+### Option A – Run in Browser ([wokwi.com](https://wokwi.com))
+1. Open a new **Arduino Uno** project on [Wokwi](https://wokwi.com/projects/new/arduino-uno).
+2. Replace `sketch.ino` with the contents of [`main.cpp`](main.cpp).
+3. Replace the `diagram.json` tab with [`diagram.json`](diagram.json).
+4. In the **Library Manager** tab, add **`SparkFun APDS9960 RGB and Gesture Sensor`** (also listed in [`libraries.txt`](libraries.txt)).
+5. Start the simulation, watch the Serial Monitor (`9600` baud), and click the directional buttons (or use `←` `→` `↑` `↓` arrow keys) to switch profiles and toggle mist output.
+
+### Option B – Run Locally in VS Code
+1. Install the **PlatformIO IDE** and **Wokwi Simulator** extensions in VS Code.
+2. Build the firmware (`platformio.ini` compiles `main.cpp` into `.pio/build/uno/firmware.hex`):
+   ```bash
+   pio run
+   ```
+3. Press `F1` → **Wokwi: Start Simulator** (configured via [`wokwi.toml`](wokwi.toml)).
+
+---
+
+## 🛠️ Build (Physical Hardware)
+
+- **PlatformIO:** connect the Arduino Uno over USB and run `pio run -t upload`, then `pio device monitor` (`9600` baud).
+- **Arduino IDE:** install **`SparkFun APDS9960 RGB and Gesture Sensor`** from Library Manager, rename `main.cpp` to `aura.ino`, select **Arduino Uno**, and upload.
+
+**Known limitation:** the SparkFun library's `readGesture()` blocks briefly while a hand remains over the sensor, pausing the mist cycle timer update until the swipe finishes.
 
 ---
 
@@ -71,7 +102,8 @@ For example, Solstice Gold uses D = 0.65 → 6.5 s on, 3.5 s off. Average fragra
 - [x] Fragrance profile configuration
 - [x] Gesture handling code (APDS-9960, polling mode)
 - [x] Non-blocking mist duty-cycle control
-- [ ] Circuit schematic
+- [x] Circuit schematic (`docs/schematic.svg`)
+- [x] Interactive Wokwi simulation (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)
 
 **Phase 2 – Wearable**

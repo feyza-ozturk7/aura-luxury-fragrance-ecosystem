@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "author": "Feyza Öztürk",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 170,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mist",
+      "top": -35,
+      "left": 148,
+      "attrs": {
+        "color": "cyan",
+        "label": "Mist (10s duty)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mist",
+      "top": 65,
+      "left": 150,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -38,
+      "left": 222,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_rgb",
+      "top": -68,
+      "left": 190,
+      "attrs": {
+        "text": "Ambient RGB Light"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 65,
+      "left": 192,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 65,
+      "left": 225,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": 65,
+      "left": 258,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_gestures",
+      "top": 55,
+      "left": 380,
+      "attrs": {
+        "text": "Gesture Simulator (Click or Arrow Keys)"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_up",
+      "top": 95,
+      "left": 465,
+      "attrs": {
+        "color": "green",
+        "label": "Up: Mist ON",
+        "key": "ArrowUp"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_left",
+      "top": 180,
+      "left": 375,
+      "attrs": {
+        "color": "yellow",
+        "label": "Left: Prev",
+        "key": "ArrowLeft"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_right",
+      "top": 180,
+      "left": 555,
+      "attrs": {
+        "color": "blue",
+        "label": "Right: Next",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_down",
+      "top": 265,
+      "left": 465,
+      "attrs": {
+        "color": "red",
+        "label": "Down: Mist OFF",
+        "key": "ArrowDown"
+      }
+    }
+  ],
+  "connections": [
+    [ "uno:9", "r_mist:2", "cyan", [ "v-20", "*" ] ],
+    [ "r_mist:1", "led_mist:A", "cyan", [] ],
+    [ "led_mist:C", "uno:GND.1", "black", [ "v95", "*", "v-15" ] ],
+
+    [ "uno:6", "r_red:2", "red", [ "v-26", "*" ] ],
+    [ "r_red:1", "rgb1:R", "red", [] ],
+
+    [ "uno:5", "r_green:2", "green", [ "v-20", "*" ] ],
+    [ "r_green:1", "rgb1:G", "green", [] ],
+
+    [ "uno:3", "r_blue:2", "blue", [ "v-14", "*" ] ],
+    [ "r_blue:1", "rgb1:B", "blue", [] ],
+
+    [ "rgb1:COM", "uno:GND.1", "black", [ "v16", "h-96", "*", "v-15" ] ],
+
+    [ "uno:7", "btn_up:1.l", "green", [ "v-56", "*", "h-20" ] ],
+    [ "uno:2", "btn_left:1.l", "gold", [ "v-35", "h90", "*", "h-15" ] ],
+    [ "uno:4", "btn_right:1.l", "blue", [ "v-49", "h300", "*", "h-15" ] ],
+    [ "uno:8", "btn_down:1.l", "orange", [ "v-42", "h150", "*", "h-20" ] ],
+
+    [ "btn_up:2.r", "uno:GND.2", "black", [ "h20", "*", "v25" ] ],
+    [ "btn_left:2.r", "uno:GND.2", "black", [ "h15", "*", "v25" ] ],
+    [ "btn_right:2.r", "uno:GND.2", "black", [ "h15", "*", "v25" ] ],
+    [ "btn_down:2.r", "uno:GND.2", "black", [ "h20", "*", "v25" ] ]
+  ],
+  "dependencies": {}
+}

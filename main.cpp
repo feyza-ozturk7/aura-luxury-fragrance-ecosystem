@@ -9,7 +9,11 @@
  *        - Switches a ready-made ultrasonic mist module on/off through a MOSFET,
  *          using a slow, non-blocking duty cycle to control fragrance intensity
  *
- * Status: compiles for Arduino Uno; not yet tested on physical hardware.
+ *        - Optional active-LOW pushbuttons (D2/D4/D7/D8) simulate the four
+ *          gestures in Wokwi or on a breadboard when APDS-9960 is absent
+ *
+ * Status: compiles for Arduino Uno and runs in Wokwi simulation;
+ *         not yet tested on physical hardware.
  * Library: "SparkFun APDS9960 RGB and Gesture Sensor" (Arduino Library Manager)
  */
 
@@ -23,12 +27,19 @@ const uint8_t PIN_LED_RED     = 6;  // PWM -> MOSFET -> LED strip red channel
 const uint8_t PIN_LED_GREEN   = 5;  // PWM -> MOSFET -> LED strip green channel
 const uint8_t PIN_LED_BLUE    = 3;  // PWM -> MOSFET -> LED strip blue channel
 
-// --- Mist timing ---------------------------------------------------------------
+// Optional pushbuttons (INPUT_PULLUP, active-LOW) for Wokwi / breadboard testing
+const uint8_t PIN_BTN_LEFT    = 2;  // Swipe left  -> previous profile
+const uint8_t PIN_BTN_RIGHT   = 4;  // Swipe right -> next profile
+const uint8_t PIN_BTN_UP      = 7;  // Swipe up    -> fragrance on
+const uint8_t PIN_BTN_DOWN    = 8;  // Swipe down  -> fragrance off
+
+// --- Timing constants --------------------------------------------------------
 // The mist module runs at its own ~110 kHz resonance internally.
 // We only switch it on/off slowly: e.g. 65% duty = 6.5 s on, 3.5 s off.
 const unsigned long MIST_CYCLE_MS = 10000;
+const unsigned long DEBOUNCE_MS   = 50;
 
-// --- Fragrance profiles --------------------------------------------------------
+// --- Fragrance profiles ------------------------------------------------------
 struct ScentProfile {
     const char* name;
     uint8_t red;
@@ -44,14 +55,30 @@ const ScentProfile PROFILES[] = {
 };
 const uint8_t PROFILE_COUNT = sizeof(PROFILES) / sizeof(PROFILES[0]);
 
-// --- State ---------------------------------------------------------------------
+// --- Button debounce state ---------------------------------------------------
+struct ButtonState {
+    uint8_t pin;
+    bool lastReading;
+    bool stableState;
+    unsigned long lastChangeMs;
+};
+
+ButtonState buttons[] = {
+    {PIN_BTN_LEFT,  HIGH, HIGH, 0},
+    {PIN_BTN_RIGHT, HIGH, HIGH, 0},
+    {PIN_BTN_UP,    HIGH, HIGH, 0},
+    {PIN_BTN_DOWN,  HIGH, HIGH, 0},
+};
+const uint8_t BUTTON_COUNT = sizeof(buttons) / sizeof(buttons[0]);
+
+// --- System state ------------------------------------------------------------
 SparkFun_APDS9960 gestureSensor;
 bool gestureSensorReady = false;
 uint8_t currentProfile = 0;
 bool mistEnabled = true;
 unsigned long mistCycleStart = 0;
 
-// --- Outputs -------------------------------------------------------------------
+// --- Outputs & actions -------------------------------------------------------
 void applyLighting(const ScentProfile& profile) {
     analogWrite(PIN_LED_RED, profile.red);
     analogWrite(PIN_LED_GREEN, profile.green);
@@ -60,11 +87,40 @@ void applyLighting(const ScentProfile& profile) {
 
 void selectProfile(uint8_t index) {
     currentProfile = index;
-    applyLighting(PROFILES[currentProfile]);
+    const ScentProfile& p = PROFILES[currentProfile];
+    applyLighting(p);
     mistCycleStart = millis();  // restart the mist cycle for the new profile
 
     Serial.print(F("Profile: "));
-    Serial.println(PROFILES[currentProfile].name);
+    Serial.print(p.name);
+    Serial.print(F(" | RGB("));
+    Serial.print(p.red);
+    Serial.print(F(", "));
+    Serial.print(p.green);
+    Serial.print(F(", "));
+    Serial.print(p.blue);
+    Serial.print(F(") | Mist duty: "));
+    Serial.print(p.mistDutyPercent);
+    Serial.println(F("%"));
+}
+
+void nextProfile() {
+    selectProfile((currentProfile + 1) % PROFILE_COUNT);
+}
+
+void prevProfile() {
+    selectProfile((currentProfile + PROFILE_COUNT - 1) % PROFILE_COUNT);
+}
+
+void setMistEnabled(bool enabled) {
+    mistEnabled = enabled;
+    if (mistEnabled) {
+        mistCycleStart = millis();
+        Serial.println(F("Mist: ON"));
+    } else {
+        digitalWrite(PIN_MIST_MOSFET, LOW);
+        Serial.println(F("Mist: OFF (ambient light stays on)"));
+    }
 }
 
 // Non-blocking: called every loop, decides whether the mist should be on now.
@@ -78,33 +134,55 @@ void updateMist() {
     digitalWrite(PIN_MIST_MOSFET, elapsed < onTime ? HIGH : LOW);
 }
 
-// --- Input ---------------------------------------------------------------------
+// --- Inputs ------------------------------------------------------------------
 void handleGesture() {
     if (!gestureSensorReady || !gestureSensor.isGestureAvailable()) {
         return;
     }
     switch (gestureSensor.readGesture()) {
-        case DIR_RIGHT:  // next profile
-            selectProfile((currentProfile + 1) % PROFILE_COUNT);
+        case DIR_RIGHT:
+            nextProfile();
             break;
-        case DIR_LEFT:   // previous profile
-            selectProfile((currentProfile + PROFILE_COUNT - 1) % PROFILE_COUNT);
+        case DIR_LEFT:
+            prevProfile();
             break;
-        case DIR_UP:     // fragrance on
-            mistEnabled = true;
-            mistCycleStart = millis();
-            Serial.println(F("Mist: ON"));
+        case DIR_UP:
+            setMistEnabled(true);
             break;
-        case DIR_DOWN:   // fragrance off (lighting stays on)
-            mistEnabled = false;
-            Serial.println(F("Mist: OFF"));
+        case DIR_DOWN:
+            setMistEnabled(false);
             break;
         default:
             break;
     }
 }
 
-// --- Arduino entry points ------------------------------------------------------
+bool wasButtonPressed(ButtonState& btn) {
+    bool reading = digitalRead(btn.pin);
+    unsigned long now = millis();
+
+    if (reading != btn.lastReading) {
+        btn.lastChangeMs = now;
+        btn.lastReading = reading;
+    }
+
+    if ((now - btn.lastChangeMs) >= DEBOUNCE_MS && reading != btn.stableState) {
+        btn.stableState = reading;
+        if (btn.stableState == LOW) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void handleButtons() {
+    if (wasButtonPressed(buttons[0])) prevProfile();
+    if (wasButtonPressed(buttons[1])) nextProfile();
+    if (wasButtonPressed(buttons[2])) setMistEnabled(true);
+    if (wasButtonPressed(buttons[3])) setMistEnabled(false);
+}
+
+// --- Arduino entry points ----------------------------------------------------
 void setup() {
     Serial.begin(9600);
 
@@ -114,10 +192,14 @@ void setup() {
     pinMode(PIN_LED_BLUE, OUTPUT);
     digitalWrite(PIN_MIST_MOSFET, LOW);
 
+    for (uint8_t i = 0; i < BUTTON_COUNT; i++) {
+        pinMode(buttons[i].pin, INPUT_PULLUP);
+    }
+
     // Polling mode (no interrupt pin) keeps the wiring simple.
     gestureSensorReady = gestureSensor.init() && gestureSensor.enableGestureSensor(false);
     if (!gestureSensorReady) {
-        Serial.println(F("APDS-9960 not found - running fixed profile."));
+        Serial.println(F("APDS-9960 not found - using pushbutton controls (D2/D4/D7/D8)."));
     }
 
     selectProfile(0);
@@ -125,5 +207,6 @@ void setup() {
 
 void loop() {
     handleGesture();
+    handleButtons();
     updateMist();
 }
