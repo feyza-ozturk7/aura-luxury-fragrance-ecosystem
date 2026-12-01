@@ -60,11 +60,11 @@ struct ScentProfile {
 };
 
 const ScentProfile PROFILES[] = {
-    {"Solstice Gold", 255, 195,  80, 65},  // Day: bergamot, white tea, mandarin
-    {"Velvet Amber",  255, 110, 140, 80},  // Evening: vanilla, amber, sandalwood
-    {"Midnight Silk", 150,  90, 240, 45},  // Night: lavender, cashmere, iris
-    {"Viva La Vita",  255, 105,  75, 60},  // Day/Fruity: apple, pink grapefruit, mandarin, magnolia, vanilla
-    {"Red Temptation",255,  45,  20, 75},  // Evening/Gourmand: saffron, bitter orange, praline, jasmine, amber, musk
+    {"Solstice Gold",   255, 195,  80, 65},  // Day: bergamot, white tea, mandarin
+    {"Velvet Amber",    255, 110, 140, 80},  // Evening: vanilla, amber, sandalwood
+    {"Midnight Silk",   150,  90, 240, 45},  // Night: lavender, cashmere, iris
+    {"Viva La Vita",    255, 105,  75, 60},  // Day/Fruity: apple, pink grapefruit, mandarin, magnolia, vanilla
+    {"Red Temptation",  255,  45,  20, 75},  // Evening/Gourmand: saffron, bitter orange, praline, jasmine, amber, musk
 };
 const uint8_t PROFILE_COUNT = sizeof(PROFILES) / sizeof(PROFILES[0]);
 
