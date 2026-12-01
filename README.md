@@ -101,6 +101,7 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 
 ## 🛠️ Build (Physical Hardware)
 
+- **Hardware test checklist:** see [`docs/hardware-test.md`](docs/hardware-test.md) for the parts list and step-by-step tests.
 - **PlatformIO:** connect the Arduino Uno over USB and run `pio run -t upload`, then `pio device monitor` (`9600` baud).
 - **Arduino IDE:** install **`SparkFun APDS9960 RGB and Gesture Sensor`** from Library Manager, rename `main.cpp` to `aura.ino`, select **Arduino Uno**, and upload.
 
