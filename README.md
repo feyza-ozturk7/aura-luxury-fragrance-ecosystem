@@ -66,6 +66,9 @@ When the profile changes, the RGB colour fades linearly from the colour currentl
 **Mist output logging:**
 The mist MOSFET pin is written only when its state actually changes, and each change is printed to the Serial Monitor (`Mist output: ON/OFF`), which makes the 10 s duty cycle easy to verify in Wokwi.
 
+**Remembering settings across power cycles:**
+The selected profile and the mist on/off state are stored in the Uno's EEPROM (3 bytes: a `0xA5` marker, the profile index, the mist flag) and restored at boot. `EEPROM.update()` is used so a byte is only rewritten when it changes, which limits wear. On first boot (blank EEPROM) or with an invalid stored index, the defaults are used. Settings are saved only when the user changes them, never in a loop.
+
 **Non-blocking timing & debouncing:**
 Both the 10 s mist cycle and the 50 ms pushbutton debounce filter use `millis()` rather than `delay()`, so sensor polling and button inputs remain responsive while the mist cycle runs.
 
@@ -110,6 +113,7 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 - [x] Gesture handling code (APDS-9960, polling mode)
 - [x] Non-blocking mist duty-cycle control
 - [x] Smooth non-blocking RGB fade between profiles
+- [x] Profile and mist state saved to EEPROM
 - [x] Circuit schematic (`docs/schematic.svg`)
 - [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)

@@ -20,6 +20,7 @@
 
 #include <Arduino.h>
 #include <Wire.h>
+#include <EEPROM.h>
 #include <SparkFun_APDS9960.h>
 
 // --- Pin definitions ---------------------------------------------------------
@@ -40,6 +41,14 @@ const uint8_t PIN_BTN_DOWN    = 8;  // Swipe down  -> fragrance off
 const unsigned long MIST_CYCLE_MS = 10000;
 const unsigned long DEBOUNCE_MS   = 50;
 const unsigned long FADE_DURATION_MS = 800;  // smooth colour transition between profiles
+
+// --- Persistent settings (EEPROM) --------------------------------------------
+// Layout: [0] magic marker, [1] profile index, [2] mist enabled (0/1).
+// The marker lets us ignore blank/garbage EEPROM on first boot.
+const int     EEPROM_ADDR_MAGIC   = 0;
+const int     EEPROM_ADDR_PROFILE = 1;
+const int     EEPROM_ADDR_MIST    = 2;
+const uint8_t EEPROM_MAGIC        = 0xA5;
 
 // --- Fragrance profiles ------------------------------------------------------
 struct ScentProfile {
@@ -154,12 +163,34 @@ void selectProfile(uint8_t index, bool instant = false) {
     Serial.println(F("%"));
 }
 
+// EEPROM.update() only writes when the value differs, which limits flash wear.
+void saveSettings() {
+    EEPROM.update(EEPROM_ADDR_MAGIC, EEPROM_MAGIC);
+    EEPROM.update(EEPROM_ADDR_PROFILE, currentProfile);
+    EEPROM.update(EEPROM_ADDR_MIST, mistEnabled ? 1 : 0);
+}
+
+// Restores the last profile and mist state; falls back to defaults if invalid.
+void loadSettings() {
+    if (EEPROM.read(EEPROM_ADDR_MAGIC) != EEPROM_MAGIC) {
+        return;
+    }
+    uint8_t profile = EEPROM.read(EEPROM_ADDR_PROFILE);
+    uint8_t mist    = EEPROM.read(EEPROM_ADDR_MIST);
+    if (profile < PROFILE_COUNT) {
+        currentProfile = profile;
+    }
+    mistEnabled = (mist != 0);
+}
+
 void nextProfile() {
     selectProfile((currentProfile + 1) % PROFILE_COUNT);
+    saveSettings();
 }
 
 void prevProfile() {
     selectProfile((currentProfile + PROFILE_COUNT - 1) % PROFILE_COUNT);
+    saveSettings();
 }
 
 // Writes the mist MOSFET only when the output actually changes, and logs the change.
@@ -181,6 +212,7 @@ void setMistEnabled(bool enabled) {
         setMistOutput(false);
         Serial.println(F("Mist: DISABLED (ambient light stays on)"));
     }
+    saveSettings();
 }
 
 // Non-blocking: called every loop, decides whether the mist should be on now.
@@ -262,7 +294,8 @@ void setup() {
         Serial.println(F("APDS-9960 not found - using pushbutton controls (D2/D4/D7/D8)."));
     }
 
-    selectProfile(0, true);  // boot colour is applied instantly (no fade from black)
+    loadSettings();  // restore last profile + mist state saved before power-off
+    selectProfile(currentProfile, true);  // boot colour is applied instantly (no fade from black)
 }
 
 void loop() {
