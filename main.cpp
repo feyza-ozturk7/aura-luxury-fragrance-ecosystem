@@ -64,6 +64,7 @@ const ScentProfile PROFILES[] = {
     {"Velvet Amber",  255, 110, 140, 80},  // Evening: vanilla, amber, sandalwood
     {"Midnight Silk", 150,  90, 240, 45},  // Night: lavender, cashmere, iris
     {"Viva La Vita",  255, 105,  75, 60},  // Day/Fruity: apple, pink grapefruit, mandarin, magnolia, vanilla
+    {"Red Temptation",255,  45,  20, 75},  // Evening/Gourmand: saffron, bitter orange, praline, jasmine, amber, musk
 };
 const uint8_t PROFILE_COUNT = sizeof(PROFILES) / sizeof(PROFILES[0]);
 

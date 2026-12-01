@@ -20,6 +20,7 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 | **Velvet Amber** | Vanilla, Amber, Sandalwood | 255, 110, 140 | 80% |
 | **Midnight Silk** | Lavender, Cashmere, Iris | 150, 90, 240 | 45% |
 | **Viva La Vita** | Apple, Pink Grapefruit, Mandarin, Magnolia, Vanilla | 255, 105, 75 | 60% |
+| **Red Temptation** | Saffron, Bitter Orange, Praline, Jasmine, Amber, Musk | 255, 45, 20 | 75% |
 
 ## 👋 Gesture Controls
 
