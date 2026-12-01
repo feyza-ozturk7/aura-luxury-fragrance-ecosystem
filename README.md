@@ -19,6 +19,7 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 | **Solstice Gold** | Bergamot, White Tea, Mandarin | 255, 195, 80 | 65% |
 | **Velvet Amber** | Vanilla, Amber, Sandalwood | 255, 110, 140 | 80% |
 | **Midnight Silk** | Lavender, Cashmere, Iris | 150, 90, 240 | 45% |
+| **Viva La Vita** | Apple, Pink Grapefruit, Mandarin, Magnolia, Vanilla | 255, 105, 75 | 60% |
 
 ## 👋 Gesture Controls
 
