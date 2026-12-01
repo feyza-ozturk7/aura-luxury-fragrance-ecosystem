@@ -59,6 +59,12 @@ $$D = \frac{T_{on}}{T_{cycle}}$$
 
 For example, **Solstice Gold** uses $D = 0.65$ (6.5 s on, 3.5 s off). Average fragrance output is roughly proportional to $D$.
 
+**Smooth lighting transitions:**
+When the profile changes, the RGB colour fades linearly from the colour currently shown to the new profile colour over `FADE_DURATION_MS` (800 ms). The fade is advanced by `millis()` inside `loop()`, so buttons, gestures and the mist cycle stay responsive. Starting a new fade mid-fade begins from the colour on screen, so the light never jumps.
+
+**Mist output logging:**
+The mist MOSFET pin is written only when its state actually changes, and each change is printed to the Serial Monitor (`Mist output: ON/OFF`), which makes the 10 s duty cycle easy to verify in Wokwi.
+
 **Non-blocking timing & debouncing:**
 Both the 10 s mist cycle and the 50 ms pushbutton debounce filter use `millis()` rather than `delay()`, so sensor polling and button inputs remain responsive while the mist cycle runs.
 
@@ -102,6 +108,7 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 - [x] Fragrance profile configuration
 - [x] Gesture handling code (APDS-9960, polling mode)
 - [x] Non-blocking mist duty-cycle control
+- [x] Smooth non-blocking RGB fade between profiles
 - [x] Circuit schematic (`docs/schematic.svg`)
 - [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)
