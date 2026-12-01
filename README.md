@@ -4,6 +4,7 @@
 > *Developer:* **Feyza Öztürk**
 
 [![Simulate on Wokwi](https://img.shields.io/badge/Simulate_on-Wokwi-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://wokwi.com/projects/482155879410634753)
+[![Build firmware](https://img.shields.io/github/actions/workflow/status/feyza-ozturk7/aura-luxury-fragrance-ecosystem/build.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/feyza-ozturk7/aura-luxury-fragrance-ecosystem/actions/workflows/build.yml)
 
 AURA is a beauty-tech project that combines fragrance with ambient lighting, inspired by the minimalist interiors of modern electric cars. A hand gesture changes the fragrance profile; the console sets the matching light color and fragrance intensity.
 
