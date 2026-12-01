@@ -5,7 +5,8 @@
  *
  * @brief Phase 1 firmware for the AURA base console (Arduino Uno).
  *        - Reads left/right/up/down hand gestures from an APDS-9960 sensor (I2C)
- *        - Sets ambient RGB lighting through MOSFET-driven PWM channels
+ *        - Sets ambient RGB lighting through MOSFET-driven PWM channels,
+ *          fading smoothly (non-blocking) between fragrance profiles
  *        - Switches a ready-made ultrasonic mist module on/off through a MOSFET,
  *          using a slow, non-blocking duty cycle to control fragrance intensity
  *
@@ -38,6 +39,7 @@ const uint8_t PIN_BTN_DOWN    = 8;  // Swipe down  -> fragrance off
 // We only switch it on/off slowly: e.g. 65% duty = 6.5 s on, 3.5 s off.
 const unsigned long MIST_CYCLE_MS = 10000;
 const unsigned long DEBOUNCE_MS   = 50;
+const unsigned long FADE_DURATION_MS = 800;  // smooth colour transition between profiles
 
 // --- Fragrance profiles ------------------------------------------------------
 struct ScentProfile {
@@ -76,19 +78,67 @@ SparkFun_APDS9960 gestureSensor;
 bool gestureSensorReady = false;
 uint8_t currentProfile = 0;
 bool mistEnabled = true;
+bool mistOutputOn = false;  // last level written to the mist MOSFET
 unsigned long mistCycleStart = 0;
 
+// Smooth colour transition state
+uint8_t currentRgb[3] = {0, 0, 0};  // colour currently output on the LED pins
+uint8_t fadeFrom[3]   = {0, 0, 0};  // colour at the moment the fade started
+unsigned long fadeStartMs = 0;
+bool fading = false;
+
 // --- Outputs & actions -------------------------------------------------------
-void applyLighting(const ScentProfile& profile) {
-    analogWrite(PIN_LED_RED, profile.red);
-    analogWrite(PIN_LED_GREEN, profile.green);
-    analogWrite(PIN_LED_BLUE, profile.blue);
+void writeRgb(uint8_t r, uint8_t g, uint8_t b) {
+    analogWrite(PIN_LED_RED, r);
+    analogWrite(PIN_LED_GREEN, g);
+    analogWrite(PIN_LED_BLUE, b);
+    currentRgb[0] = r;
+    currentRgb[1] = g;
+    currentRgb[2] = b;
 }
 
-void selectProfile(uint8_t index) {
+// Begins a non-blocking fade from the colour currently shown to the profile colour.
+// If instant is true the colour is applied immediately (used at boot).
+void startFade(const ScentProfile& profile, bool instant) {
+    if (instant) {
+        fading = false;
+        writeRgb(profile.red, profile.green, profile.blue);
+        return;
+    }
+    fadeFrom[0] = currentRgb[0];
+    fadeFrom[1] = currentRgb[1];
+    fadeFrom[2] = currentRgb[2];
+    fadeStartMs = millis();
+    fading = true;
+}
+
+// Non-blocking: called every loop, moves the LED colour one step along the fade.
+void updateFade() {
+    if (!fading) {
+        return;
+    }
+    const ScentProfile& p = PROFILES[currentProfile];
+    const uint8_t target[3] = {p.red, p.green, p.blue};
+    unsigned long elapsed = millis() - fadeStartMs;
+
+    if (elapsed >= FADE_DURATION_MS) {
+        fading = false;
+        writeRgb(target[0], target[1], target[2]);
+        return;
+    }
+
+    uint8_t rgb[3];
+    for (uint8_t i = 0; i < 3; i++) {
+        long delta = (long)target[i] - (long)fadeFrom[i];
+        rgb[i] = (uint8_t)((long)fadeFrom[i] + delta * (long)elapsed / (long)FADE_DURATION_MS);
+    }
+    writeRgb(rgb[0], rgb[1], rgb[2]);
+}
+
+void selectProfile(uint8_t index, bool instant = false) {
     currentProfile = index;
     const ScentProfile& p = PROFILES[currentProfile];
-    applyLighting(p);
+    startFade(p, instant);
     mistCycleStart = millis();  // restart the mist cycle for the new profile
 
     Serial.print(F("Profile: "));
@@ -112,26 +162,36 @@ void prevProfile() {
     selectProfile((currentProfile + PROFILE_COUNT - 1) % PROFILE_COUNT);
 }
 
+// Writes the mist MOSFET only when the output actually changes, and logs the change.
+void setMistOutput(bool on) {
+    if (on == mistOutputOn) {
+        return;
+    }
+    mistOutputOn = on;
+    digitalWrite(PIN_MIST_MOSFET, on ? HIGH : LOW);
+    Serial.println(on ? F("Mist output: ON") : F("Mist output: OFF"));
+}
+
 void setMistEnabled(bool enabled) {
     mistEnabled = enabled;
     if (mistEnabled) {
         mistCycleStart = millis();
-        Serial.println(F("Mist: ON"));
+        Serial.println(F("Mist: ENABLED"));
     } else {
-        digitalWrite(PIN_MIST_MOSFET, LOW);
-        Serial.println(F("Mist: OFF (ambient light stays on)"));
+        setMistOutput(false);
+        Serial.println(F("Mist: DISABLED (ambient light stays on)"));
     }
 }
 
 // Non-blocking: called every loop, decides whether the mist should be on now.
 void updateMist() {
     if (!mistEnabled) {
-        digitalWrite(PIN_MIST_MOSFET, LOW);
+        setMistOutput(false);
         return;
     }
     unsigned long elapsed = (millis() - mistCycleStart) % MIST_CYCLE_MS;
     unsigned long onTime  = MIST_CYCLE_MS * PROFILES[currentProfile].mistDutyPercent / 100;
-    digitalWrite(PIN_MIST_MOSFET, elapsed < onTime ? HIGH : LOW);
+    setMistOutput(elapsed < onTime);
 }
 
 // --- Inputs ------------------------------------------------------------------
@@ -202,11 +262,12 @@ void setup() {
         Serial.println(F("APDS-9960 not found - using pushbutton controls (D2/D4/D7/D8)."));
     }
 
-    selectProfile(0);
+    selectProfile(0, true);  // boot colour is applied instantly (no fade from black)
 }
 
 void loop() {
     handleGesture();
     handleButtons();
+    updateFade();
     updateMist();
 }
