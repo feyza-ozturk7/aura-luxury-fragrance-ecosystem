@@ -41,14 +41,18 @@ const uint8_t PIN_BTN_DOWN    = 8;  // Swipe down  -> fragrance off
 const unsigned long MIST_CYCLE_MS = 10000;
 const unsigned long DEBOUNCE_MS   = 50;
 const unsigned long FADE_DURATION_MS = 800;  // smooth colour transition between profiles
+const uint8_t DEFAULT_SLEEP_MIN   = 30;      // auto-disable mist after 30 min (0 = disabled)
+const uint8_t MAX_SLEEP_MIN       = 240;
 
 // --- Persistent settings (EEPROM) --------------------------------------------
-// Layout: [0] magic marker, [1] profile index, [2] mist enabled (0/1).
-// The marker lets us ignore blank/garbage EEPROM on first boot.
+// Layout: [0] magic marker, [1] profile index, [2] mist enabled (0/1),
+//         [3] brightness (10-100%), [4] sleep timer in minutes (0-240).
 const int     EEPROM_ADDR_MAGIC   = 0;
 const int     EEPROM_ADDR_PROFILE = 1;
 const int     EEPROM_ADDR_MIST    = 2;
-const uint8_t EEPROM_MAGIC        = 0xA5;
+const int     EEPROM_ADDR_BRIGHT  = 3;
+const int     EEPROM_ADDR_TIMER   = 4;
+const uint8_t EEPROM_MAGIC        = 0xA6;
 
 // --- Fragrance profiles ------------------------------------------------------
 struct ScentProfile {
@@ -91,21 +95,24 @@ uint8_t currentProfile = 0;
 bool mistEnabled = true;
 bool mistOutputOn = false;  // last level written to the mist MOSFET
 unsigned long mistCycleStart = 0;
+unsigned long mistSessionStart = 0;  // when mist was last enabled (for sleep timer)
+uint8_t sleepTimerMin = DEFAULT_SLEEP_MIN;
+uint8_t brightnessPercent = 100;     // 10-100%
 
-// Smooth colour transition state
-uint8_t currentRgb[3] = {0, 0, 0};  // colour currently output on the LED pins
-uint8_t fadeFrom[3]   = {0, 0, 0};  // colour at the moment the fade started
+// Smooth colour transition state (stores unscaled profile RGB values)
+uint8_t currentRgb[3] = {0, 0, 0};
+uint8_t fadeFrom[3]   = {0, 0, 0};
 unsigned long fadeStartMs = 0;
 bool fading = false;
 
 // --- Outputs & actions -------------------------------------------------------
 void writeRgb(uint8_t r, uint8_t g, uint8_t b) {
-    analogWrite(PIN_LED_RED, r);
-    analogWrite(PIN_LED_GREEN, g);
-    analogWrite(PIN_LED_BLUE, b);
     currentRgb[0] = r;
     currentRgb[1] = g;
     currentRgb[2] = b;
+    analogWrite(PIN_LED_RED,   (uint8_t)((uint16_t)r * brightnessPercent / 100));
+    analogWrite(PIN_LED_GREEN, (uint8_t)((uint16_t)g * brightnessPercent / 100));
+    analogWrite(PIN_LED_BLUE,  (uint8_t)((uint16_t)b * brightnessPercent / 100));
 }
 
 // Begins a non-blocking fade from the colour currently shown to the profile colour.
@@ -170,19 +177,29 @@ void saveSettings() {
     EEPROM.update(EEPROM_ADDR_MAGIC, EEPROM_MAGIC);
     EEPROM.update(EEPROM_ADDR_PROFILE, currentProfile);
     EEPROM.update(EEPROM_ADDR_MIST, mistEnabled ? 1 : 0);
+    EEPROM.update(EEPROM_ADDR_BRIGHT, brightnessPercent);
+    EEPROM.update(EEPROM_ADDR_TIMER, sleepTimerMin);
 }
 
-// Restores the last profile and mist state; falls back to defaults if invalid.
+// Restores the last settings; falls back to defaults if invalid.
 void loadSettings() {
     if (EEPROM.read(EEPROM_ADDR_MAGIC) != EEPROM_MAGIC) {
         return;
     }
     uint8_t profile = EEPROM.read(EEPROM_ADDR_PROFILE);
     uint8_t mist    = EEPROM.read(EEPROM_ADDR_MIST);
+    uint8_t bright  = EEPROM.read(EEPROM_ADDR_BRIGHT);
+    uint8_t timer   = EEPROM.read(EEPROM_ADDR_TIMER);
     if (profile < PROFILE_COUNT) {
         currentProfile = profile;
     }
     mistEnabled = (mist != 0);
+    if (bright >= 10 && bright <= 100) {
+        brightnessPercent = bright;
+    }
+    if (timer <= MAX_SLEEP_MIN) {
+        sleepTimerMin = timer;
+    }
 }
 
 void nextProfile() {
@@ -195,6 +212,32 @@ void prevProfile() {
     saveSettings();
 }
 
+void setBrightness(uint8_t percent) {
+    if (percent < 10)  percent = 10;
+    if (percent > 100) percent = 100;
+    brightnessPercent = percent;
+    writeRgb(currentRgb[0], currentRgb[1], currentRgb[2]);
+    saveSettings();
+    Serial.print(F("Brightness: "));
+    Serial.print(brightnessPercent);
+    Serial.println(F("%"));
+}
+
+void setSleepTimer(uint8_t minutes) {
+    sleepTimerMin = minutes;
+    if (mistEnabled) {
+        mistSessionStart = millis();
+    }
+    saveSettings();
+    if (sleepTimerMin == 0) {
+        Serial.println(F("Sleep timer: OFF (continuous)"));
+    } else {
+        Serial.print(F("Sleep timer: "));
+        Serial.print(sleepTimerMin);
+        Serial.println(F(" min"));
+    }
+}
+
 // Writes the mist MOSFET only when the output actually changes, and logs the change.
 void setMistOutput(bool on) {
     if (on == mistOutputOn) {
@@ -205,16 +248,20 @@ void setMistOutput(bool on) {
     Serial.println(on ? F("Mist output: ON") : F("Mist output: OFF"));
 }
 
-void setMistEnabled(bool enabled) {
+void setMistEnabled(bool enabled, bool persist = true) {
     mistEnabled = enabled;
     if (mistEnabled) {
-        mistCycleStart = millis();
+        unsigned long now = millis();
+        mistCycleStart = now;
+        mistSessionStart = now;
         Serial.println(F("Mist: ENABLED"));
     } else {
         setMistOutput(false);
         Serial.println(F("Mist: DISABLED (ambient light stays on)"));
     }
-    saveSettings();
+    if (persist) {
+        saveSettings();
+    }
 }
 
 // Non-blocking: called every loop, decides whether the mist should be on now.
@@ -223,7 +270,13 @@ void updateMist() {
         setMistOutput(false);
         return;
     }
-    unsigned long elapsed = (millis() - mistCycleStart) % MIST_CYCLE_MS;
+    unsigned long now = millis();
+    if (sleepTimerMin > 0 && (now - mistSessionStart) >= (unsigned long)sleepTimerMin * 60000UL) {
+        Serial.println(F("Sleep timer expired - auto-disabling mist"));
+        setMistEnabled(false, false);  // keep user's saved preference for next boot
+        return;
+    }
+    unsigned long elapsed = (now - mistCycleStart) % MIST_CYCLE_MS;
     unsigned long onTime  = MIST_CYCLE_MS * PROFILES[currentProfile].mistDutyPercent / 100;
     setMistOutput(elapsed < onTime);
 }
@@ -276,6 +329,28 @@ void handleButtons() {
     if (wasButtonPressed(buttons[3])) setMistEnabled(false);
 }
 
+// Parses a non-negative integer after a prefix (e.g. "b 40" -> 40), or returns -1.
+int parseUintAfterSpace(const char* s) {
+    while (*s == ' ') {
+        s++;
+    }
+    if (*s == '\0') {
+        return -1;
+    }
+    int val = 0;
+    while (*s != '\0') {
+        if (*s < '0' || *s > '9') {
+            return -1;
+        }
+        val = val * 10 + (*s - '0');
+        if (val > 1000) {
+            return -1;
+        }
+        s++;
+    }
+    return val;
+}
+
 void printStatus() {
     const ScentProfile& p = PROFILES[currentProfile];
     Serial.print(F("Active ["));
@@ -290,17 +365,25 @@ void printStatus() {
     Serial.print(currentRgb[1]);
     Serial.print(F(", "));
     Serial.print(currentRgb[2]);
-    Serial.print(F(") | Mist: "));
+    Serial.print(F(") @ "));
+    Serial.print(brightnessPercent);
+    Serial.print(F("% | Mist: "));
     Serial.print(mistEnabled ? F("ENABLED") : F("DISABLED"));
     Serial.print(F(" (output "));
     Serial.print(mistOutputOn ? F("ON") : F("OFF"));
     Serial.print(F(", "));
     Serial.print(p.mistDutyPercent);
-    Serial.println(F("% duty)"));
+    Serial.print(F("% duty) | Timer: "));
+    if (sleepTimerMin == 0) {
+        Serial.println(F("OFF"));
+    } else {
+        Serial.print(sleepTimerMin);
+        Serial.println(F(" min"));
+    }
 }
 
 void printHelp() {
-    Serial.println(F("Commands: 1-5 select profile | n next | p prev | on mist on | off mist off | s status | h help"));
+    Serial.println(F("Commands: 1-5 profile | n/p next/prev | on/off mist | b 10-100 / dim / bright | t 0-240 timer (min) | s status | h help"));
     for (uint8_t i = 0; i < PROFILE_COUNT; i++) {
         Serial.print(F("  "));
         Serial.print(i + 1);
@@ -324,6 +407,24 @@ void processSerialCommand(const char* cmd) {
         setMistEnabled(true);
     } else if (strcmp(cmd, "off") == 0) {
         setMistEnabled(false);
+    } else if (strcmp(cmd, "dim") == 0) {
+        setBrightness(25);
+    } else if (strcmp(cmd, "bright") == 0) {
+        setBrightness(100);
+    } else if (cmd[0] == 'b' && cmd[1] == ' ') {
+        int val = parseUintAfterSpace(cmd + 2);
+        if (val >= 10 && val <= 100) {
+            setBrightness((uint8_t)val);
+        } else {
+            Serial.println(F("Usage: b <10-100> (or 'dim' / 'bright')"));
+        }
+    } else if (cmd[0] == 't' && cmd[1] == ' ') {
+        int val = parseUintAfterSpace(cmd + 2);
+        if (val >= 0 && val <= MAX_SLEEP_MIN) {
+            setSleepTimer((uint8_t)val);
+        } else {
+            Serial.println(F("Usage: t <0-240> minutes (0 disables sleep timer)"));
+        }
     } else if (strcmp(cmd, "s") == 0 || strcmp(cmd, "status") == 0) {
         printStatus();
     } else if (strcmp(cmd, "h") == 0 || strcmp(cmd, "help") == 0 || strcmp(cmd, "?") == 0) {
@@ -337,7 +438,7 @@ void processSerialCommand(const char* cmd) {
 
 // Non-blocking line reader for Serial Monitor commands.
 void handleSerial() {
-    static char buf[16];
+    static char buf[20];
     static uint8_t len = 0;
 
     while (Serial.available() > 0) {
@@ -382,7 +483,8 @@ void setup() {
         Serial.println(F("APDS-9960 not found - using pushbutton controls (D2/D4/D7/D8)."));
     }
 
-    loadSettings();  // restore last profile + mist state saved before power-off
+    loadSettings();  // restore saved settings before applying outputs
+    mistSessionStart = millis();
     selectProfile(currentProfile, true);  // boot colour is applied instantly (no fade from black)
     Serial.println(F("Type 'help' in Serial Monitor for commands."));
 }

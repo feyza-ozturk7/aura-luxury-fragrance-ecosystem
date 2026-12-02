@@ -41,7 +41,9 @@ You can also control and inspect the console by typing commands into the Serial 
 | `n` / `next` | Next profile |
 | `p` / `prev` | Previous profile |
 | `on` / `off` | Enable or disable mist output |
-| `s` / `status` | Print active profile, current RGB values, and mist status |
+| `b 10`–`100` | Set ambient light brightness percentage (`dim` = 25%, `bright` = 100%) |
+| `t 0`–`240` | Set mist auto-off sleep timer in minutes (`30` default, `0` = continuous) |
+| `s` / `status` | Print active profile, RGB, brightness, mist status, and sleep timer |
 | `h` / `help` | List available commands and numbered profiles |
 
 ---
@@ -81,8 +83,11 @@ When the profile changes, the RGB colour fades linearly from the colour currentl
 **Mist output logging:**
 The mist MOSFET pin is written only when its state actually changes, and each change is printed to the Serial Monitor (`Mist output: ON/OFF`), which makes the 10 s duty cycle easy to verify in Wokwi.
 
+**Sleep timer & dry-run protection:**
+By default, mist output automatically turns off after 30 minutes (`t 0`–`240` in Serial Monitor) while keeping ambient lighting on. This prevents over-scenting a room and helps protect the ultrasonic piezo disc if the reservoir runs low. Auto-shutoff does not overwrite the saved mist preference in EEPROM, so mist resumes normally on the next session.
+
 **Remembering settings across power cycles:**
-The selected profile and the mist on/off state are stored in the Uno's EEPROM (3 bytes: a `0xA5` marker, the profile index, the mist flag) and restored at boot. `EEPROM.update()` is used so a byte is only rewritten when it changes, which limits wear. On first boot (blank EEPROM) or with an invalid stored index, the defaults are used. Settings are saved only when the user changes them, never in a loop.
+The selected profile, mist on/off preference, brightness (`10`–`100%`), and sleep timer (`0`–`240` min) are stored in the Uno's EEPROM (`0xA6` marker + 4 bytes) and restored at boot. `EEPROM.update()` rewrites a byte only when it changes, limiting flash wear.
 
 **Non-blocking timing & debouncing:**
 Both the 10 s mist cycle and the 50 ms pushbutton debounce filter use `millis()` rather than `delay()`, so sensor polling and button inputs remain responsive while the mist cycle runs.
@@ -127,9 +132,10 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 **Phase 1 – Base console**
 - [x] Fragrance profile configuration
 - [x] Gesture handling code (APDS-9960, polling mode)
-- [x] Non-blocking mist duty-cycle control
-- [x] Smooth non-blocking RGB fade between profiles
-- [x] Profile and mist state saved to EEPROM
+- [x] Non-blocking mist duty-cycle control & auto-off sleep timer
+- [x] Smooth non-blocking RGB fade & brightness control (`dim` / `10`–`100%`)
+- [x] Serial Monitor CLI (`help`, `status`, profile jump, brightness, sleep timer)
+- [x] Persistent settings saved to EEPROM
 - [x] Circuit schematic (`docs/schematic.svg`)
 - [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)
