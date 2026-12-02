@@ -31,6 +31,19 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 | Swipe up | `D7` button (`↑`) | Fragrance on |
 | Swipe down | `D8` button (`↓`) | Fragrance off (ambient light stays on) |
 
+## 💻 Serial Monitor Commands (`9600` baud)
+
+You can also control and inspect the console by typing commands into the Serial Monitor (Wokwi or USB):
+
+| Command | Action |
+| :--- | :--- |
+| `1` – `5` | Jump directly to a fragrance profile (`1`: Solstice Gold … `5`: Red Temptation) |
+| `n` / `next` | Next profile |
+| `p` / `prev` | Previous profile |
+| `on` / `off` | Enable or disable mist output |
+| `s` / `status` | Print active profile, current RGB values, and mist status |
+| `h` / `help` | List available commands and numbered profiles |
+
 ---
 
 ## ⚡ Hardware & Circuit Schematic

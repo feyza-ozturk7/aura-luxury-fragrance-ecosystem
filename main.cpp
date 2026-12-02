@@ -276,6 +276,92 @@ void handleButtons() {
     if (wasButtonPressed(buttons[3])) setMistEnabled(false);
 }
 
+void printStatus() {
+    const ScentProfile& p = PROFILES[currentProfile];
+    Serial.print(F("Active ["));
+    Serial.print(currentProfile + 1);
+    Serial.print(F("/"));
+    Serial.print(PROFILE_COUNT);
+    Serial.print(F("]: "));
+    Serial.print(p.name);
+    Serial.print(F(" | RGB("));
+    Serial.print(currentRgb[0]);
+    Serial.print(F(", "));
+    Serial.print(currentRgb[1]);
+    Serial.print(F(", "));
+    Serial.print(currentRgb[2]);
+    Serial.print(F(") | Mist: "));
+    Serial.print(mistEnabled ? F("ENABLED") : F("DISABLED"));
+    Serial.print(F(" (output "));
+    Serial.print(mistOutputOn ? F("ON") : F("OFF"));
+    Serial.print(F(", "));
+    Serial.print(p.mistDutyPercent);
+    Serial.println(F("% duty)"));
+}
+
+void printHelp() {
+    Serial.println(F("Commands: 1-5 select profile | n next | p prev | on mist on | off mist off | s status | h help"));
+    for (uint8_t i = 0; i < PROFILE_COUNT; i++) {
+        Serial.print(F("  "));
+        Serial.print(i + 1);
+        Serial.print(F(": "));
+        Serial.println(PROFILES[i].name);
+    }
+}
+
+void processSerialCommand(const char* cmd) {
+    if (cmd[0] == '\0') {
+        return;
+    }
+    if (cmd[1] == '\0' && cmd[0] >= '1' && cmd[0] < ('1' + PROFILE_COUNT)) {
+        selectProfile((uint8_t)(cmd[0] - '1'));
+        saveSettings();
+    } else if (strcmp(cmd, "n") == 0 || strcmp(cmd, "next") == 0) {
+        nextProfile();
+    } else if (strcmp(cmd, "p") == 0 || strcmp(cmd, "prev") == 0) {
+        prevProfile();
+    } else if (strcmp(cmd, "on") == 0) {
+        setMistEnabled(true);
+    } else if (strcmp(cmd, "off") == 0) {
+        setMistEnabled(false);
+    } else if (strcmp(cmd, "s") == 0 || strcmp(cmd, "status") == 0) {
+        printStatus();
+    } else if (strcmp(cmd, "h") == 0 || strcmp(cmd, "help") == 0 || strcmp(cmd, "?") == 0) {
+        printHelp();
+    } else {
+        Serial.print(F("Unknown command: "));
+        Serial.println(cmd);
+        Serial.println(F("Type 'help' for available commands."));
+    }
+}
+
+// Non-blocking line reader for Serial Monitor commands.
+void handleSerial() {
+    static char buf[16];
+    static uint8_t len = 0;
+
+    while (Serial.available() > 0) {
+        char c = (char)Serial.read();
+        if (c == '\r' || c == '\n') {
+            while (len > 0 && buf[len - 1] == ' ') {
+                len--;
+            }
+            if (len > 0) {
+                buf[len] = '\0';
+                processSerialCommand(buf);
+                len = 0;
+            }
+        } else if (c == ' ' && len == 0) {
+            // skip leading spaces
+        } else if (len < sizeof(buf) - 1) {
+            if (c >= 'A' && c <= 'Z') {
+                c = (char)(c - 'A' + 'a');
+            }
+            buf[len++] = c;
+        }
+    }
+}
+
 // --- Arduino entry points ----------------------------------------------------
 void setup() {
     Serial.begin(9600);
@@ -298,11 +384,13 @@ void setup() {
 
     loadSettings();  // restore last profile + mist state saved before power-off
     selectProfile(currentProfile, true);  // boot colour is applied instantly (no fade from black)
+    Serial.println(F("Type 'help' in Serial Monitor for commands."));
 }
 
 void loop() {
     handleGesture();
     handleButtons();
+    handleSerial();
     updateFade();
     updateMist();
 }
