@@ -16,11 +16,11 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 
 | Profile | Scent Notes | Light (R, G, B) | Mist Duty Cycle |
 | :--- | :--- | :---: | :---: |
-| **Solstice Gold** | Bergamot, White Tea, Mandarin | 255, 195, 80 | 65% |
-| **Velvet Amber** | Vanilla, Amber, Sandalwood | 255, 110, 140 | 80% |
-| **Midnight Silk** | Lavender, Cashmere, Iris | 150, 90, 240 | 45% |
-| **Viva La Vita** | Apple, Pink Grapefruit, Mandarin, Magnolia, Vanilla | 255, 105, 75 | 60% |
-| **Red Temptation** | Saffron, Bitter Orange, Praline, Jasmine, Amber, Musk | 255, 45, 20 | 75% |
+| **Solstice Gold** | Bergamot, White Tea, Mandarin | ![255, 195, 80](https://img.shields.io/badge/-255%2C_195%2C_80-FFC350?style=flat-square&logoColor=black) | 65% |
+| **Velvet Amber** | Vanilla, Amber, Sandalwood | ![255, 110, 140](https://img.shields.io/badge/-255%2C_110%2C_140-FF6E8C?style=flat-square) | 80% |
+| **Midnight Silk** | Lavender, Cashmere, Iris | ![150, 90, 240](https://img.shields.io/badge/-150%2C_90%2C_240-965AF0?style=flat-square) | 45% |
+| **Viva La Vita** | Apple, Pink Grapefruit, Mandarin, Magnolia, Vanilla | ![255, 105, 75](https://img.shields.io/badge/-255%2C_105%2C_75-FF694B?style=flat-square) | 60% |
+| **Red Temptation** | Saffron, Bitter Orange, Praline, Jasmine, Amber, Musk | ![255, 45, 20](https://img.shields.io/badge/-255%2C_45%2C_20-FF2D14?style=flat-square) | 75% |
 
 ## 👋 Gesture Controls
 
@@ -29,7 +29,7 @@ AURA is a beauty-tech project that combines fragrance with ambient lighting, ins
 | Swipe right | `D4` button (`→`) | Next profile |
 | Swipe left | `D2` button (`←`) | Previous profile |
 | Swipe up | `D7` button (`↑`) | Fragrance on |
-| Swipe down | `D8` button (`↓`) | Fragrance off (ambient light stays on) |
+| Swipe down | `D8` button (`↓`) | Fragrance off (ambient breathing light stays on) |
 
 ## 💻 Serial Monitor Commands (`9600` baud)
 
@@ -46,6 +46,38 @@ You can also control and inspect the console by typing commands into the Serial 
 | `t 0`–`240` | Set mist auto-off sleep timer in minutes (`30` default, `0` = continuous) |
 | `s` / `status` | Print active profile, RGB, brightness, mist status, breathing, and timer |
 | `h` / `help` | List available commands and numbered profiles |
+
+---
+
+## 🧩 System Architecture
+
+```mermaid
+flowchart LR
+    subgraph Inputs["Inputs"]
+        G["APDS-9960 Gesture Sensor (I2C 3.3V + BSS138)"]
+        B["Fallback Pushbuttons (D2, D4, D7, D8)"]
+        S["Serial Monitor CLI (9600 baud)"]
+    end
+
+    subgraph MCU["Arduino Uno (ATmega328P)"]
+        P["Profile & State Manager"]
+        E[("EEPROM (5 Settings)")]
+        L["RGB Fade & Smoothstep Breathing"]
+        M["10 s Mist Duty & 30 min Sleep Timer"]
+    end
+
+    subgraph Outputs["Power Stage & Loads"]
+        Q_RGB["3x IRLZ44N MOSFETs (D6, D5, D3 PWM)"] --> LED["12 V RGB LED Strip"]
+        Q_MIST["IRLZ44N MOSFET (D9)"] --> MIST["5 V Ultrasonic Mist Module"]
+    end
+
+    G --> P
+    B --> P
+    S --> P
+    P <--> E
+    P --> L --> Q_RGB
+    P --> M --> Q_MIST
+```
 
 ---
 
