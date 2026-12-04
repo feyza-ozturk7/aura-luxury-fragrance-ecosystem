@@ -1,4 +1,4 @@
-name: Build firmware
+name: Build & Test Firmware
 
 on:
   push:
@@ -22,8 +22,16 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install PlatformIO
-        run: pip install platformio
+      - name: Install PlatformIO & simavr
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libsimavr-dev libelf-dev
+          pip install platformio
 
       - name: Build for Arduino Uno
         run: pio run
+
+      - name: Run ATmega328P MCU simulation tests
+        run: |
+          gcc -Wall -Wextra -Werror -O2 tests/sim_test.c -o tests/sim_test -lsimavr -lelf
+          ./tests/sim_test .pio/build/uno/firmware.elf

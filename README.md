@@ -4,7 +4,7 @@
 > *Developer:* **Feyza Öztürk**
 
 [![Simulate on Wokwi](https://img.shields.io/badge/Simulate_on-Wokwi-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://wokwi.com/projects/482155879410634753)
-[![Build firmware](https://img.shields.io/github/actions/workflow/status/feyza-ozturk7/aura-luxury-fragrance-ecosystem/build.yml?branch=main&style=for-the-badge&label=Build)](https://github.com/feyza-ozturk7/aura-luxury-fragrance-ecosystem/actions/workflows/build.yml)
+[![Build & Sim Test](https://img.shields.io/github/actions/workflow/status/feyza-ozturk7/aura-luxury-fragrance-ecosystem/build.yml?branch=main&style=for-the-badge&label=Build_%26_Sim_Test)](https://github.com/feyza-ozturk7/aura-luxury-fragrance-ecosystem/actions/workflows/build.yml)
 
 AURA is a beauty-tech project that combines fragrance with ambient lighting, inspired by the minimalist interiors of modern electric cars. A hand gesture changes the fragrance profile; the console sets the matching light color and fragrance intensity.
 
@@ -150,6 +150,16 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 
 ---
 
+## ✅ Automated MCU Simulation Tests (CI)
+
+Every push and pull request compiles `.pio/build/uno/firmware.elf` and executes it on a cycle-accurate 16 MHz `ATmega328P` emulator (`simavr`) via [`tests/sim_test.c`](tests/sim_test.c), verifying 10 hardware-level assertions:
+- Boot banner, initial RGB PWM registers (`OCR0A`/`OCR0B`), and mist MOSFET gate (`PB1` / `D9`)
+- Serial CLI profile jump, 800 ms RGB fade interpolation, and `dim` / `bright` scaling
+- 10 s mist duty-cycle cutoff (75% window) and 4 s cubic-smoothstep idle breathing wave
+- 50 ms active-LOW pushbutton debouncing on `PD4` (`D4`)
+
+---
+
 ## 🛠️ Build (Physical Hardware)
 
 - **Hardware test checklist:** see [`docs/hardware-test.md`](docs/hardware-test.md) for the parts list and step-by-step tests.
@@ -169,6 +179,7 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 - [x] Smooth non-blocking RGB fade, idle breathing & brightness control (`dim` / `10`–`100%`)
 - [x] Serial Monitor CLI (`help`, `status`, profile jump, brightness, breathing, sleep timer)
 - [x] Persistent settings saved to EEPROM
+- [x] Automated `ATmega328P` MCU simulation test suite in GitHub Actions (`simavr`)
 - [x] Circuit schematic (`docs/schematic.svg`)
 - [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
 - [ ] Build and test on real hardware (photos / video)
