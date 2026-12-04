@@ -42,8 +42,9 @@ You can also control and inspect the console by typing commands into the Serial 
 | `p` / `prev` | Previous profile |
 | `on` / `off` | Enable or disable mist output |
 | `b 10`–`100` | Set ambient light brightness percentage (`dim` = 25%, `bright` = 100%) |
+| `breathe` | Toggle soft 4 s breathing light effect when mist is off |
 | `t 0`–`240` | Set mist auto-off sleep timer in minutes (`30` default, `0` = continuous) |
-| `s` / `status` | Print active profile, RGB, brightness, mist status, and sleep timer |
+| `s` / `status` | Print active profile, RGB, brightness, mist status, breathing, and timer |
 | `h` / `help` | List available commands and numbered profiles |
 
 ---
@@ -77,8 +78,8 @@ $$D = \frac{T_{on}}{T_{cycle}}$$
 
 For example, **Solstice Gold** uses $D = 0.65$ (6.5 s on, 3.5 s off). Average fragrance output is roughly proportional to $D$.
 
-**Smooth lighting transitions:**
-When the profile changes, the RGB colour fades linearly from the colour currently shown to the new profile colour over `FADE_DURATION_MS` (800 ms). The fade is advanced by `millis()` inside `loop()`, so buttons, gestures and the mist cycle stay responsive. Starting a new fade mid-fade begins from the colour on screen, so the light never jumps.
+**Smooth lighting transitions & idle breathing:**
+When the profile changes, the RGB colour fades linearly from the colour currently shown to the new profile colour over `FADE_DURATION_MS` (800 ms). When fragrance output is turned off (ambient-only mode), the RGB channels gently pulse between 40% and 100% of the selected brightness over a 4 s cycle using integer cubic smoothstep ($3x^2 - 2x^3$), avoiding floating-point `sin()` overhead on the `ATmega328P`.
 
 **Mist output logging:**
 The mist MOSFET pin is written only when its state actually changes, and each change is printed to the Serial Monitor (`Mist output: ON/OFF`), which makes the 10 s duty cycle easy to verify in Wokwi.
@@ -87,7 +88,7 @@ The mist MOSFET pin is written only when its state actually changes, and each ch
 By default, mist output automatically turns off after 30 minutes (`t 0`–`240` in Serial Monitor) while keeping ambient lighting on. This prevents over-scenting a room and helps protect the ultrasonic piezo disc if the reservoir runs low. Auto-shutoff does not overwrite the saved mist preference in EEPROM, so mist resumes normally on the next session.
 
 **Remembering settings across power cycles:**
-The selected profile, mist on/off preference, brightness (`10`–`100%`), and sleep timer (`0`–`240` min) are stored in the Uno's EEPROM (`0xA6` marker + 4 bytes) and restored at boot. `EEPROM.update()` rewrites a byte only when it changes, limiting flash wear.
+The selected profile, mist on/off preference, brightness (`10`–`100%`), sleep timer (`0`–`240` min), and breathing toggle are stored in the Uno's EEPROM (`0xA7` marker + 5 bytes) and restored at boot. `EEPROM.update()` rewrites a byte only when it changes, limiting flash wear.
 
 **Non-blocking timing & debouncing:**
 Both the 10 s mist cycle and the 50 ms pushbutton debounce filter use `millis()` rather than `delay()`, so sensor polling and button inputs remain responsive while the mist cycle runs.
@@ -133,8 +134,8 @@ Wokwi does not include a built-in `APDS-9960` gesture sensor, discrete power MOS
 - [x] Fragrance profile configuration
 - [x] Gesture handling code (APDS-9960, polling mode)
 - [x] Non-blocking mist duty-cycle control & auto-off sleep timer
-- [x] Smooth non-blocking RGB fade & brightness control (`dim` / `10`–`100%`)
-- [x] Serial Monitor CLI (`help`, `status`, profile jump, brightness, sleep timer)
+- [x] Smooth non-blocking RGB fade, idle breathing & brightness control (`dim` / `10`–`100%`)
+- [x] Serial Monitor CLI (`help`, `status`, profile jump, brightness, breathing, sleep timer)
 - [x] Persistent settings saved to EEPROM
 - [x] Circuit schematic (`docs/schematic.svg`)
 - [x] Interactive [Wokwi simulation](https://wokwi.com/projects/482155879410634753) (`diagram.json` + pushbutton fallback)
